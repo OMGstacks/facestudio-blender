@@ -12,6 +12,11 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parent
+LESSONS = {
+    # command: (display title, example, neutral master, panel)
+    "reach": ("Reach", "ScreenReach.blend", "FaceStudio-Reach.blend", "reach_panel.py"),
+    "camera": ("Camera Grab", "CameraGrab.blend", "FaceStudio-Camera.blend", "grab_panel.py"),
+}
 
 
 def find_blender():
@@ -53,6 +58,8 @@ def take_args(args, output):
             raise ValueError(f"{target.name} already exists in output. Choose a new take name.")
 
     params = [args.name]
+    if args.command in LESSONS:
+        return [args.command, *params] + (["--preview"] if args.preview else [])
     if args.command == "trio":
         return params + (["--together"] if args.together else [])
     if args.shot is not None:
@@ -88,6 +95,10 @@ def main(argv=None):
     trio = sub.add_parser("trio", help="Build three independent scenes on one beat.", allow_abbrev=False)
     trio.add_argument("name", help="New filename stem, e.g. MyTrio")
     trio.add_argument("--together", action="store_true", help="Start all three laughs on frame 145.")
+    for key, (title, example, _, _) in LESSONS.items():
+        lesson = sub.add_parser(key, help=f"Open {title} or rebuild a named take.", allow_abbrev=False)
+        lesson.add_argument("name", nargs="?", help=f"New take name. Omit to open a copy of {example}.")
+        lesson.add_argument("--preview", action="store_true", help="Render the new take to MP4 with sound.")
     args = parser.parse_args(argv)
 
     master = ROOT / "FaceStudio-Dance.blend"
@@ -96,10 +107,28 @@ def main(argv=None):
     tools = ROOT / "tools"
     output = ROOT / "output"
     try:
-        params = take_args(args, output) if args.command in ("take", "trio") else None
+        title, panel = "FaceStudio", "panel.py"
+        builder = "trio.py" if args.command == "trio" else "take.py"
+        if args.command in LESSONS:
+            title, example, rig, panel = LESSONS[args.command]
+            if args.preview and not args.name:
+                parser.error("Add a fresh take name before --preview.")
+            master = ROOT / rig if args.name else ROOT / "examples" / example
+            builder = "perform.py"
+        params = take_args(args, output) if getattr(args, "name", None) is not None else None
         required_files = [master, tools / "take.py", tools / "prompt.py", tools / "channels.py"]
         if params is None:
-            required_files.append(tools / "panel.py")
+            required_files.append(tools / panel)
+            if args.command == "camera":
+                required_files.append(tools / "reach_panel.py")
+        elif args.command in LESSONS:
+            required_files.extend(tools / path for path in
+                                  ("perform.py", "reach_rig.py", "screen_reach.py", "reach_face.py"))
+            if args.command == "camera":
+                required_files.extend(tools / path for path in
+                                      ("camera_grab.py", "grab_face.py", "camera_grab_music.py"))
+            else:
+                required_files.append(tools / "reach_music.py")
         elif args.command == "trio":
             required_files.extend([ROOT / "FaceStudio-Dance.blend", tools / "trio.py",
                                    tools / "trio_moves.py", tools / "three_beat.py", tools / "dance_lights.py"])
@@ -116,11 +145,11 @@ def main(argv=None):
             copy = folder / "Session.blend"
             shutil.copyfile(master, copy)
             print(f"Opening the working copy at {copy}", flush=True)
-            print("In the 3D View, press N if needed and choose FaceStudio.", flush=True)
-            command = [blender, str(copy), "--python-exit-code", "1", "--python", str(tools / "panel.py")]
+            print(f"In the 3D View, press N if needed and choose {title}.", flush=True)
+            command = [blender, str(copy), "--python-exit-code", "1", "--python", str(tools / panel)]
         else:
             command = [blender, "--background", "--factory-startup", "--python-exit-code", "1",
-                       "--python", str(tools / ("trio.py" if args.command == "trio" else "take.py")), "--", *params]
+                       "--python", str(tools / builder), "--", *params]
         result = subprocess.run(command, cwd=ROOT)
         if result.returncode == 0 and params is not None:
             print(f"Take saved to {output / (args.name + '.blend')}")

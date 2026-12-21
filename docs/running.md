@@ -11,6 +11,9 @@ In Blender 4.5 LTS, open a file from [examples](../examples), move your pointer 
 | [CheekExtreme.blend](../examples/CheekExtreme.blend) | A larger double tug, spring back and squeeze |
 | [FaceDance.blend](../examples/FaceDance.blend) | An eight-second performance with 16 beat markers, colored lights and the packed 120 BPM instrumental |
 | [ThreeFaces.blend](../examples/ThreeFaces.blend) | Three independent faces on one beat. Open scene 00 and render frame 148. |
+| [ScreenReach.blend](../examples/ScreenReach.blend) | The hand closes on a pop at frame 169 and holds for half a second. |
+| [CameraGrab.blend](../examples/CameraGrab.blend) | Level the camera at frame 121, then inspect the one-handed tap at 205. |
+| [CameraEdge.blend](../examples/CameraEdge.blend) | Compare its thumb placement with CameraGrab at frame 121. |
 
 Use **File → Save As** to keep an edited copy of an example.
 
@@ -18,7 +21,7 @@ Use **File → Save As** to keep an edited copy of an example.
 
 For the launcher, install Blender 4.5 LTS and Python 3. The launcher uses the Python standard library. Blender runs the animation scripts with its own Python. No extra Python packages, add-on installation or account are needed.
 
-1. Extract the whole download to a folder where you can save files. Keep `run.py`, [FaceStudio-Dance.blend](../FaceStudio-Dance.blend), [FaceStudio-Hands.blend](../FaceStudio-Hands.blend), `tools/` and `shots/` together.
+1. Extract the whole download to a folder where you can save files. Keep `run.py`, the four master files and the `examples/`, `source/`, `tools/` and `shots/` folders together.
 2. Open Terminal on macOS or Linux, or PowerShell on Windows. Type `cd ` followed by the quoted path to the folder containing `run.py`. For example, `cd "Downloads/facestudio-blender-main"` works from your home folder if the extracted folder has that name.
 3. Run the command for your system.
 
@@ -40,6 +43,24 @@ The panel accepts short actions separated by commas or “then”. Try “Glance
 The launcher prefers the dance master and falls back to the hands master if the dance file is absent. On the dance master the panel starts at **120 BPM** and offers **Performance controls**. Try “Fish face, blow a raspberry, roll eyes, kiss, shrug left, scream”. These prompts make silent poses. The [timed dance shot](face-dance.md) adds the instrumental and stage lighting.
 
 The panel loads for this Blender session. Reopening a saved file directly gives you the rig and the editable animation. Run the launcher again for a fresh panel session. Use **Dope Sheet → Action Editor** to revisit earlier takes in the same session file.
+
+## Open the Reach and Camera Grab sidebars
+
+Use the following commands in the extracted project folder. Each opens a fresh copy of the animated example. Press **N** in the 3D View to see the sidebar. The grip and camera controls also work through Blender's built-in properties if you open the example directly.
+
+| Example | macOS or Linux | Windows PowerShell | Sidebar |
+| --- | --- | --- | --- |
+| [Lesson 04](screen-reach.md) | `python3 run.py reach` | `py -3 run.py reach` | **Reach** |
+| [Lesson 05](camera-grab.md) | `python3 run.py camera` | `py -3 run.py camera` | **Camera Grab** |
+
+Add a fresh name to rebuild an animated take in the background. The commands below write an editable scene and JSON record in `output/`. With `--preview` Blender also renders a movie with music. On Windows replace `python3` with `py -3`.
+
+```sh
+python3 run.py reach MyReach
+python3 run.py camera MyCamera --preview
+```
+
+These two commands use their own arm and camera choreography. The [reach](../shots/screen-reach.json) and [camera](../shots/camera-grab.json) JSON files record the poses for inspection. To change the timing, edit a copy of a Blender example or change the [choreography scripts](source.md#rebuild-the-reach-and-camera-scenes) and build another named take.
 
 ## Make a take from the terminal
 
@@ -65,7 +86,7 @@ py -3 run.py take DanceMoves --prompt "Fish face, blow a raspberry, roll eyes, k
 py -3 run.py take MyDance --shot "shots\face-dance.json" --preview
 ```
 
-Look in `output/` for the editable `.blend` and a copy of the take's `.json` directions. Adding `--preview` also renders an MP4. The [Face Dance shot](../shots/face-dance.json) includes AAC audio. Other examples and prompts render silently. Rendering takes longer than creating keyframes. To save time, try your first pass without `--preview`.
+Look in `output/` for the editable `.blend` and a copy of the take's `.json` directions. Adding `--preview` also renders an MP4. The [Face Dance shot](../shots/face-dance.json) includes AAC audio. Other shots passed to `take` and plain prompts render silently. Rendering takes longer than creating keyframes. To save time, try your first pass without `--preview`.
 
 The command line defaults to 100 BPM for prompts. Set `--bpm 120` for a 12-frame beat at 24 fps. This option sets the tempo for directions such as “wink on beat 4”. Shot files supply their own timing, so omit `--bpm` when using `--shot`.
 
@@ -102,8 +123,8 @@ Run `python3 run.py trio MyTrio` to bake three portraits and the original music 
 
 ## If something goes wrong
 
-- **Missing master or tools.** Extract the full project and check both master files. A tiny Git LFS pointer only contains a reference to the file. The dance shot and its nine extra pose controls require `FaceStudio-Dance.blend`.
-- **No music.** For the trio, return to scene 00. The portrait scenes are silent. For the dance, use `examples/FaceDance.blend` or a take from `shots/face-dance.json`. Check the sound strip in the Video Sequencer. See [rebuilding the beat](source.md#rebuild-the-music).
+- **Missing master or tools.** Extract the full project. Check that your chosen example and its matching master are present. A tiny Git LFS pointer only contains a reference to the file. The dance shot and its nine extra pose controls require `FaceStudio-Dance.blend`.
+- **No music.** For the trio, return to scene 00. The portrait scenes are silent. For the dance, use `examples/FaceDance.blend` or a take from `shots/face-dance.json`. For Reach and Camera Grab, use the animated files in `examples/`. The neutral masters are silent. Check the sound strip in the Video Sequencer. See [rebuilding the beat](source.md#rebuild-the-music).
 - **No panel.** Launch with `run.py` and check the 3D View sidebar in the new session. The terminal displays script errors.
 - **Unsupported action.** Try “Blink, smile” or use a shot file. The panel validates a new prompt before replacing the current action.
 - **Take name taken.** Pick a fresh name. A previous run may already have saved the Blender file even if rendering was interrupted.

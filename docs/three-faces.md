@@ -48,4 +48,4 @@ Each portrait has its own 640 × 1080 camera, armature, action and lights. Scene
 
 For a video export select scene 00, set **Output Properties → File Format** to **FFmpeg Video**, choose **MPEG-4**, **H.264** and **AAC**, then choose **Render → Render Animation**. By default the scene renders a sequence of PNGs.
 
-[Lesson 02 · Make a face dance](face-dance.md) · [Project setup](running.md) · [Credits and checks](source.md)
+[Lesson 02 · Make a face dance](face-dance.md) · [Lesson 04 · Screen reach](screen-reach.md) · [Project setup](running.md) · [Credits and checks](source.md)

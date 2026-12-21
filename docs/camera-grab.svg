@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="452" viewBox="0 0 960 565" role="img" aria-labelledby="title description">
+  <title id="title">Which parts follow the camera?</title>
+  <desc id="description">Three schematic views of frame 121. Setting the roll value from minus 18.5 degrees to zero levels the performer and the lights. The inward-curled fingertips remain at the same spots in both pictures, leaving the grip on an invisible edge. In the third view only the thumb pads and sides of the hands reach inside the picture.</desc>
+  <defs>
+    <clipPath id="crop"><rect x="-114" y="-152" width="228" height="304" rx="7"/></clipPath>
+    <g id="room">
+      <path d="M-96 -202V202" stroke="#6de3ef" stroke-width="5"/>
+      <path d="M96 -202V202" stroke="#ffcb79" stroke-width="5"/>
+      <path fill="#2c8595" d="M-160 138L-119 69Q-110 50 -81 47L-32 46V0H32V46L81 47Q110 50 119 69L160 138V240H-160Z"/>
+      <path fill="#9fc2d5" d="M-26 5H26L31 45C22 60-22 60-31 45Z"/>
+      <path d="M-32 46C-20 65 20 65 32 46" fill="none" stroke="#56bac5" stroke-width="6" stroke-linecap="round"/>
+      <g transform="translate(0 -46) rotate(4)">
+        <g fill="#d6e7ee">
+          <ellipse cx="-53" cy="8" rx="9" ry="17"/><ellipse cx="53" cy="8" rx="9" ry="17"/>
+          <path d="M0-70C40-70 58-45 56-5C54 34 34 68 0 68S-54 34-56-5C-58-45-40-70 0-70Z"/>
+        </g>
+        <path d="M-38-16Q-27-26-13-18M12-17Q25-27 38-16" fill="none" stroke="#101e30" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#fff">
+          <ellipse cx="-24" cy="1" rx="12" ry="10"/><ellipse cx="24" cy="1" rx="12" ry="10"/>
+        </g>
+        <g fill="#101e30">
+          <circle cx="-22" cy="1" r="6"/><circle cx="22" cy="1" r="6"/><ellipse cy="36" rx="11" ry="13"/>
+        </g>
+      </g>
+    </g>
+    <g id="fingers" stroke="#101e30" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M-128 7Q-102 7-89 22L-82 49C-80 61-94 66-100 55L-111 37L-128 34Z" fill="#c48941"/>
+      <path d="M-128-16C-110-16-96-14-84-4L-72 27C-67 41-84 49-92 36L-102 17L-128 16Z" fill="#e7a553"/>
+      <path d="M-128-37C-107-38-90-36-78-24L-65 1C-60 16-74 22-83 11L-96-4L-128-6Z" fill="#ffc375"/>
+      <path d="M-128-57C-110-61-95-56-86-48L-70-25C-61-12-74 0-87-10L-102-24L-128-26Z" fill="#ffda9c"/>
+    </g>
+    <g id="contact">
+      <use xlink:href="#fingers"/><use xlink:href="#fingers" transform="scale(-1 1)"/>
+    </g>
+    <g id="thumb">
+      <path d="M-125 -31Q-113 -71-90 -65C-70 -60-81 -43-92 -32Q-107 -11-109 17L-125 42Z" fill="#ffcb79" stroke="#101e30" stroke-width="2.5"/>
+      <path d="M-105 -53Q-99 -63-90 -58" fill="none" stroke-linecap="round" stroke="#ffedcc" stroke-width="3"/>
+    </g>
+    <g id="corners" stroke="#87a3b9" stroke-width="2" fill="none">
+      <rect x="-114" y="-152" width="228" height="304" rx="7"/>
+    </g>
+  </defs>
+  <rect width="960" height="565" rx="16" fill="#101e30"/>
+  <g font-family="Arial, sans-serif" fill="#edf5f7">
+    <text x="32" y="52" font-size="34" font-weight="bold">Which parts follow the camera?</text>
+    <text x="926" y="50" font-size="22" text-anchor="end" fill="#bad1e5">Frame 121</text>
+    <path d="M32 76H928M32 495H928" stroke="#385067" stroke-width="2"/>
+    <g text-anchor="middle" font-size="24" font-weight="bold">
+      <text x="165" y="117">Original grip</text>
+      <text x="480" y="117">Level the view</text>
+      <text x="795" y="117">Change the grip</text>
+    </g>
+    <g transform="translate(165 288)">
+      <g clip-path="url(#crop)">
+        <rect x="-114" y="-152" width="228" height="304" fill="#164259"/>
+        <use xlink:href="#room" transform="rotate(18.5)"/>
+        <use xlink:href="#contact"/>
+      </g>
+      <use xlink:href="#corners"/>
+    </g>
+    <g transform="translate(480 288)">
+      <g clip-path="url(#crop)">
+        <rect x="-114" y="-152" width="228" height="304" fill="#164259"/>
+        <use xlink:href="#room"/>
+        <use xlink:href="#contact"/>
+      </g>
+      <use xlink:href="#corners"/>
+    </g>
+    <g transform="translate(795 288)">
+      <g clip-path="url(#crop)">
+        <rect x="-114" y="-152" width="228" height="304" fill="#164259"/>
+        <use xlink:href="#room" transform="rotate(18.5)"/>
+        <use xlink:href="#thumb"/>
+        <use xlink:href="#thumb" transform="scale(-1 1)"/>
+      </g>
+      <use xlink:href="#corners"/>
+    </g>
+    <g stroke="#ffcb79" stroke-width="2" fill="none" stroke-dasharray="6 6">
+      <path d="M286 232H359M286 340H359"/>
+    </g>
+    <g text-anchor="middle" font-size="22" fill="#bad1e5">
+      <text x="165" y="477">Roll −18.5°</text>
+      <text x="480" y="477" fill="#6de3ef">Roll 0°</text>
+      <text x="795" y="477">Roll −18.5°</text>
+      <text x="480" y="539" font-size="24" fill="#ffcb79">Watch the fingers first. Then compare the lights.</text>
+    </g>
+  </g>
+</svg>

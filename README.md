@@ -1,8 +1,22 @@
 # FaceStudio
 
-Make a face blink, pull its cheeks past its ears or dance to a beat. FaceStudio is a **Blender 4.5 LTS** rig with two articulated hands, editable keyframes and a small local prompt panel. You can play the sample scenes without installing any add-ons or signing up for a service.
+Animate a blink, a cheek pull, a fingertip pinch or a camera move. FaceStudio is a set of **Blender 4.5 LTS** rigs with editable keyframes, articulated hands and optional control panels. Play the example scenes without installing add-ons or creating an account.
 
-[**Download the project ZIP**](https://github.com/OMGstacks/facestudio-blender/archive/refs/heads/main.zip) · [Setup](docs/running.md) · [01 · Cheek pull](docs/cheek-pull.md) · [02 · Face dance](docs/face-dance.md) · [03 · Three faces](docs/three-faces.md)
+[**Download the project ZIP**](https://github.com/OMGstacks/facestudio-blender/archive/refs/heads/main.zip) · [Setup](docs/running.md) · [01 · Cheek pull](docs/cheek-pull.md) · [02 · Face dance](docs/face-dance.md) · [03 · Three faces](docs/three-faces.md) · [04 · Screen reach](docs/screen-reach.md) · [05 · Camera grab](docs/camera-grab.md)
+
+## Lesson 05 · Why does the grip look like air?
+
+Open [CameraGrab.blend](examples/CameraGrab.blend) and press **F12** at frame **121**. The fingers curl around an invisible edge. Set **roll** on **Camera Grip** from **−18.5** to **0**. The room levels out while the fingers stay put.
+
+![A camera roll changes the angle of the lights and performer. Both hands stay at the edges of the picture.](docs/camera-grab.svg)
+
+[Try the wrist lock test](docs/camera-grab.md), then render the same frame in [CameraEdge.blend](examples/CameraEdge.blend). This second staging moves the fingers outside the central view and lets the thumb pads peek inside the frame. Which one makes you feel the camera in the performer's hands?
+
+## Lesson 04 · How long does a pinch last?
+
+In [ScreenReach.blend](examples/ScreenReach.blend), the performer reaches out and pinches the air on a musical accent. The fingertips stay together from **169** to **181** as the wrist moves back. That's one beat at 120 BPM.
+
+[Change just the first key](docs/screen-reach.md) and press **Space**. Listen for the pop. How many frames pass before the fingers meet?
 
 ## Lesson 03 · Can you pass a laugh across the screen?
 
@@ -33,6 +47,13 @@ At 120 BPM and 24 fps, **one beat is 12 frames**. [Delay the right cheek from fr
 | [CheekExtreme](examples/CheekExtreme.blend) | A double tug, quick release and strong squeeze | 35, 41, 46, 54 and 85 |
 | [FaceDance](examples/FaceDance.blend) | Cheek hollows, tongue flutter, eye rolls, shoulders and beat lighting | 49, 73, 109, 133 and 145 |
 | [ThreeFaces](examples/ThreeFaces.blend) | Independent performances, reaction timing and split-screen composition | 97, 109, 121, 148, 154 and 160 |
+| [ScreenReach](examples/ScreenReach.blend) | Shoulder, elbow, wrist and finger timing with a fixed lens | 73, 133, 157, 169, 181 and 283 |
+| [CameraGrab](examples/CameraGrab.blend) | Two independent wrist locks, a roll and a lens tap | 85, 91, 121, 181, 205 and 223 |
+| [CameraEdge](examples/CameraEdge.blend) | A second way to stage the grip | Compare both camera examples at 121 |
+
+## Open the hand and camera panels
+
+With Python 3 installed, run `python3 run.py reach` or `python3 run.py camera` from the extracted folder. Press **N** in the 3D View and choose **Reach** or **Camera Grab**. Each command opens a working copy of the animated example. On Windows use `py -3` in place of `python3`. The [setup guide](docs/running.md) includes rebuild and preview commands.
 
 ## Direct a take
 
@@ -53,15 +74,17 @@ python3 run.py trio Together --together
 
 ## What drives the movement?
 
-The 53 expression channels come from the USC ICT Face Model Light. Each hand has 15 finger joints, a wrist and nine controls. Eight additional shapes gather the skin, pull it outward and compress it as the hands move. The authored poses keep contact in the examples. There is no collision solver, so check a side view when changing the grip.
+The 53 expression channels come from the USC ICT Face Model Light. The cheek rig has 15 finger joints and nine controls per hand. Eight additional shapes gather, pull and compress the skin.
+
+The [Reach rig](FaceStudio-Reach.blend) adds a clothed torso and two arms. Guide the wrists and elbows, then set individual finger bends. The [Camera rig](FaceStudio-Camera.blend) adds six camera controls and a grip target for each wrist. The rigs have no collision solver. Check fingertip contact from the side and judge the silhouette in camera view.
 
 The [cheek lesson](docs/cheek-pull.md) explains the sliders, contact order and optional motion transfer. The [dance lesson](docs/face-dance.md) adds nine pose controls and shows how to time them to music. The animation runs locally. No image, voice, API key or AI service is required. You can use your own character references for an optional video experiment.
 
 ## Source and credits
 
-The FaceStudio code, including the [dance](tools/beat120.py) and [trio](tools/three_beat.py) music generators, and tutorial text are available under the [MIT license](LICENSE). The original underlying assets retain their own terms.
+The FaceStudio code, including the [dance](tools/beat120.py), [trio](tools/three_beat.py), [reach](tools/reach_music.py) and [camera](tools/camera_grab_music.py) music generators, and tutorial text are available under the [MIT license](LICENSE). The original underlying assets retain their own terms.
 
 - The generic head and expression targets come from [USC ICT-FaceKit](https://github.com/USC-ICT/ICT-FaceKit/tree/da5f95a607f5e6b37755b38d3385d7f2853732e5). See the [USC MIT license](ICT-LICENSE.txt) and [contributor credits](source/ICT-CREDITS.md).
-- The hands use [MakeHuman](https://github.com/makehumancommunity/makehuman) mesh, skeleton and weighting data released under CC0. See [sources and rebuild steps](docs/source.md).
+- The upper body and hands use [MakeHuman](https://github.com/makehumancommunity/makehuman) mesh, skeleton and weighting data released under CC0. See [sources and rebuild steps](docs/source.md).
 
 The facial performance experiments of [Ben Crawshaw](https://www.instagram.com/bencrawshaw3d/) inspired this exercise. FaceStudio is an independent implementation with its own rig controls and choreography.

@@ -3,7 +3,7 @@
 The ready-to-play files do not need the original OBJ collection. To rebuild the neutral master, work in a **separate copy** because the builders replace the master files in that copy.
 
 1. Install Blender 4.5 LTS and Git. Run the following commands from the project root. Replace `blender` with the Blender executable path if needed.
-2. The first builder checks the expression list and constructs the face, controls, eyes, camera and lighting. The second adapts the hand geometry and adds wrist and cheek drivers. The third reads that hands master and writes `FaceStudio-Dance.blend` with the extra facial and shoulder controls.
+2. The first builder checks the expression list and constructs the face, controls, eyes, camera and lighting. The second adapts the hand geometry and adds wrist and cheek drivers. The third reads that hands master and writes `FaceStudio-Dance.blend` with the extra facial and shoulder controls. The last two add the upper body and camera controls in sequence.
 3. The supplied examples preserve their original direction. Running the first cheek shot again uses a slightly refined wrist path as the hands turn inward.
 
 ```sh
@@ -12,6 +12,8 @@ git -C source/ICT-FaceKit checkout da5f95a607f5e6b37755b38d3385d7f2853732e5
 blender -b --factory-startup --python-exit-code 1 -P tools/build.py
 blender -b --factory-startup --python-exit-code 1 -P tools/hands.py
 blender -b --factory-startup --python-exit-code 1 -P tools/dance_rig.py
+blender -b --factory-startup --python-exit-code 1 -P tools/reach_rig.py
+blender -b --factory-startup --python-exit-code 1 -P tools/camera_grab.py
 ```
 
 ## Rebuild the music
@@ -28,6 +30,32 @@ After changing [the synth](../tools/beat120.py), run `python3 tools/beat120.py` 
 
 Run `python3 run.py trio MyTrio` from the extracted folder. [The builder](../tools/trio.py) starts from the public dance master three times and appends the scenes into one edit. It uses Blender’s NumPy to create the [four-bar instrumental](../tools/three_beat.py) in a temporary directory. The finished file packs the sound and includes each performance as a text block. Start from [the pose generator](../tools/trio_moves.py) to change the timing. The [trio test](../tools/test_trio.py) compares the default keys with the three JSON files and verifies the synchronized variation.
 
+## Rebuild the reach and camera scenes
+
+The [reach builder](../tools/reach_rig.py) starts from the dance master and writes [FaceStudio-Reach.blend](../FaceStudio-Reach.blend). It hides the cheek hands, binds an upper body to the existing armature and gives each wrist a target. The [camera builder](../tools/camera_grab.py) reads the reach master and writes [FaceStudio-Camera.blend](../FaceStudio-Camera.blend) with two grip sockets and an animated viewpoint control.
+
+The supplied masters are ready to use. To rebuild the performances, run the following commands from the project folder.
+
+```sh
+python3 run.py reach MyReach
+python3 run.py camera MyCamera
+```
+
+[The take builder](../tools/perform.py) uses Blender's NumPy to synthesize each 120 BPM score in a temporary directory. It packs the stereo audio into the new scene and saves the directions as both a JSON file and a Blender text block. The examples and neutral masters stay intact.
+
+| Take | Body and wrist keys | Face keys | Music |
+| --- | --- | --- | --- |
+| [Screen Reach](screen-reach.md) | [screen_reach.py](../tools/screen_reach.py) | [reach_face.py](../tools/reach_face.py) | [12 seconds](../tools/reach_music.py) |
+| [Camera Grab](camera-grab.md) | [camera_grab.py](../tools/camera_grab.py) | [grab_face.py](../tools/grab_face.py) | [10 seconds](../tools/camera_grab_music.py) |
+
+[CameraEdge.blend](../examples/CameraEdge.blend) is a separate staging experiment based on [CameraGrab.blend](../examples/CameraGrab.blend). [The study script](../tools/camera_edge.py) changes the two grip sockets and the finger curls. It measures the projected tips while the wrists are locked. The thumbs should fall inside the outer fifth of the picture and the other fingertips should be outside the frame.
+
+To reproduce the study in a separate project copy, move the supplied `examples/CameraEdge.blend` aside first. Keep `examples/CameraGrab.blend` in place. The builder refuses to overwrite an existing result.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/camera_edge.py
+```
+
 ## Run the checks
 
 ```sh
@@ -36,6 +64,8 @@ blender -b FaceStudio-Hands.blend --python-exit-code 1 -P tools/panel.py -P tool
 blender -b --factory-startup --python-exit-code 1 -P tools/test_elastic.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_dance.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_trio.py
+blender -b --factory-startup --python-exit-code 1 -P tools/test_reach.py
+blender -b --factory-startup --python-exit-code 1 -P tools/test_camera_grab.py
 blender -b examples/SecondLook.blend --python-exit-code 1 -P tools/verify.py
 ```
 
@@ -43,10 +73,12 @@ The hands check tests both sides, all ten curl offsets, the default prompt and a
 
 The [dance check](../tools/test_dance.py) opens the bundled example and the freshly built master. It checks the packed music, 16 timing markers, light cues and pose values. It also creates two temporary panel takes to check that controls reset.
 
+The [reach check](../tools/test_reach.py) evaluates both arms over all 288 frames, including the fingertip gap and six-frame blackout. The [camera check](../tools/test_camera_grab.py) checks both wrists against their targets, measures fingertip drift during the hold and tests the tap at frame 205. The visual impression of contact still needs a camera-view check.
+
 ## Asset notices
 
 [USC ICT-FaceKit](https://github.com/USC-ICT/ICT-FaceKit) provides the generic face, internal mouth, eyes and 53 expressions. Copyright © 2020 USC Institute for Creative Technologies. The [MIT notice](../ICT-LICENSE.txt) is also embedded in the Blender files.
 
-The three data files in [source/MakeHuman](../source/MakeHuman) retain the original notices. The CC0 [base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj), [skeleton](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default.mhskel) and [weights](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw) credit Data Collection AB, Joel Palmius and Jonas Hauquier. See the [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). FaceStudio extracts the hands, mirrors them and supplies its own joint poses, camera and animation.
+The three data files in [source/MakeHuman](../source/MakeHuman) retain the original notices. The CC0 [base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj), [skeleton](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default.mhskel) and [weights](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw) credit Data Collection AB, Joel Palmius and Jonas Hauquier. See the [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). The cheek master adapts the hand geometry. The reach and camera masters adapt the torso, both arms, palms and fingers. FaceStudio supplies the poses, camera and animation.
 
 Keep portraits, generated footage, credentials and working copies outside contributions. Report problems with the Blender version, the shot name and the first affected frame.
