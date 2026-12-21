@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="432" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">One catch, two squeezes</title>
+  <desc id="desc">Two controls over time. Palm lock stays at one from the blue catch at frame 49 through frame 181. Finger pressure peaks near one on pink at 97 and red at 121, then drops to zero at 145. The palm carries the orb for three more beats before it flies away. Curves are schematic.</desc>
+  <defs>
+    <radialGradient id="blue">
+      <stop stop-color="#fff"/><stop offset=".35" stop-color="#c2f5ff"/><stop offset=".84" stop-color="#45b7ff"/><stop offset="1" stop-color="#91e9ff"/>
+    </radialGradient>
+    <radialGradient id="pink">
+      <stop stop-color="#fff"/><stop offset=".35" stop-color="#ffd9fa"/><stop offset=".84" stop-color="#f74bca"/><stop offset="1" stop-color="#ff9ae5"/>
+    </radialGradient>
+    <radialGradient id="red">
+      <stop stop-color="#fff"/><stop offset=".35" stop-color="#ffded3"/><stop offset=".84" stop-color="#ff634e"/><stop offset="1" stop-color="#ffae91"/>
+    </radialGradient>
+    <linearGradient id="spectrum">
+      <stop stop-color="#45b7ff"/><stop offset=".43" stop-color="#45b7ff"/>
+      <stop offset=".48" stop-color="#f74bca"/><stop offset=".56" stop-color="#f74bca"/>
+      <stop offset=".61" stop-color="#ff634e"/><stop offset="1" stop-color="#ff634e"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="16" fill="#101e30"/>
+  <g font-family="Arial, sans-serif" fill="#edf5f7">
+    <text x="32" y="51" font-size="34" font-weight="bold">One catch, two squeezes</text>
+    <text x="928" y="49" font-size="22" fill="#bad1e5" text-anchor="end">120 BPM / 24 fps</text>
+    <path d="M32 75H928M32 483H928" stroke="#385067" stroke-width="2"/>
+    <g font-weight="bold" font-size="22" text-anchor="middle">
+      <text x="278" y="111">Catch</text><text x="470" y="111">Pink</text>
+      <text x="566" y="111">Red</text><text x="662" y="111">Open</text>
+      <text x="806" y="111">Blow</text>
+    </g>
+    <path d="M176 119Q216 152 278 152H806Q869 152 912 110" stroke="url(#spectrum)" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 9" fill="none"/>
+    <path d="M895 108L921 101L911 127L907 114Z" fill="#ff856c"/>
+    <g opacity=".15">
+      <circle cx="278" cy="152" r="32" fill="#45b7ff"/>
+      <circle cx="470" cy="152" r="30" fill="#f74bca"/>
+      <g fill="#ff634e">
+        <circle cx="566" cy="152" r="30"/><circle cx="662" cy="152" r="32"/><circle cx="806" cy="152" r="32"/>
+      </g>
+    </g>
+    <circle cx="278" cy="152" r="23" fill="url(#blue)"/>
+    <circle cx="470" cy="152" r="21" fill="url(#pink)"/>
+    <g fill="url(#red)">
+      <circle cx="566" cy="152" r="21"/><circle cx="662" cy="152" r="23"/><circle cx="806" cy="152" r="23"/>
+    </g>
+    <rect x="662" y="189" width="144" height="217" rx="6" fill="#6fe6ce" opacity=".08"/>
+    <g fill="none" stroke="#385067" stroke-width="2">
+      <path d="M182 208H906M182 256H906M182 299H906M182 393H906"/>
+      <path d="M278 183V408M470 183V408M566 183V408M662 183V408M806 183V408" stroke="#6585a1" stroke-dasharray="4 6"/>
+    </g>
+    <g font-size="22" font-weight="bold">
+      <text x="32" y="240" fill="#6fe6ce">Palm lock</text>
+      <text x="32" y="340" fill="#ffcb79">Finger</text><text x="32" y="366" fill="#ffcb79">pressure</text>
+    </g>
+    <g font-size="20" fill="#bad1e5" text-anchor="end">
+      <text x="162" y="215">1</text><text x="162" y="263">0</text>
+      <text x="162" y="306">1</text><text x="162" y="400">0</text>
+    </g>
+    <path d="M182 256H274L278 208H806L810 256H906" fill="none" stroke="#6fe6ce" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#6fe6ce">
+      <circle cx="278" cy="208" r="7"/><circle cx="806" cy="208" r="7"/>
+    </g>
+    <path d="M182 393H274L278 389C285 372 292 340 302 340S322 380 334 380S353 362 366 362L402 363C420 364 429 377 442 377S458 301 470 301L482 303C494 305 500 381 514 381L542 382C553 382 557 299 566 299L582 303C593 307 601 327 614 330L638 337C650 341 652 393 662 393H906" stroke="#ffcb79" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g fill="#ffcb79">
+      <circle cx="278" cy="389" r="6"/><circle cx="470" cy="301" r="7"/><circle cx="566" cy="299" r="7"/><circle cx="662" cy="393" r="7"/>
+    </g>
+    <g fill="#6fe6ce" text-anchor="middle" font-size="20">
+      <path d="M678 323V313H790V323M678 358V368H790V358" fill="none" stroke="#6fe6ce" stroke-width="2"/>
+      <text x="734" y="347">3 beats</text>
+    </g>
+    <g font-size="22" text-anchor="end" fill="#bad1e5">
+      <text x="162" y="437">Frame</text><text x="162" y="466">Seconds</text>
+    </g>
+    <g text-anchor="middle">
+      <g font-weight="bold" font-size="24">
+        <text x="278" y="437">49</text><text x="470" y="437">97</text><text x="566" y="437">121</text>
+        <text x="662" y="437">145</text><text x="806" y="437">181</text>
+      </g>
+      <g fill="#bad1e5" font-size="22">
+        <text x="278" y="466">2</text><text x="470" y="466">4</text><text x="566" y="466">5</text>
+        <text x="662" y="466">6</text><text x="806" y="466">7.5</text>
+      </g>
+      <text x="480" y="520" font-size="24">The fingers open at 145. The light stays on the palm through 181.</text>
+    </g>
+  </g>
+</svg>

@@ -3,7 +3,7 @@
 The ready-to-play files do not need the original OBJ collection. To rebuild the neutral master, work in a **separate copy** because the builders replace the master files in that copy.
 
 1. Install Blender 4.5 LTS and Git. Run the following commands from the project root. Replace `blender` with the Blender executable path if needed.
-2. The first builder checks the expression list and constructs the face, controls, eyes, camera and lighting. The second adapts the hand geometry and adds wrist and cheek drivers. The third reads that hands master and writes `FaceStudio-Dance.blend` with the extra facial and shoulder controls. The last two add the upper body and camera controls in sequence.
+2. The first builder checks the expression list and constructs the face, controls, eyes, camera and lighting. The second adapts the hand geometry and adds wrist and cheek drivers. The third reads that hands master and writes `FaceStudio-Dance.blend` with the extra facial and shoulder controls. The next two add the upper body and camera controls in sequence. [The light master](#rebuild-the-light-scene) builds on the camera master.
 3. The supplied examples preserve their original direction. Running the first cheek shot again uses a slightly refined wrist path as the hands turn inward.
 
 ```sh
@@ -56,6 +56,22 @@ To reproduce the study in a separate project copy, move the supplied `examples/C
 blender -b --factory-startup --python-exit-code 1 -P tools/camera_edge.py
 ```
 
+## Rebuild the light scene
+
+For another [Catch the Light](catch-light.md) performance, use the supplied [light master](../FaceStudio-Light.blend). Run the following command from the project folder. Append `--preview` to render the movie.
+
+```sh
+python3 run.py light MyLight
+```
+
+The [builder](../tools/perform.py) creates `output/MyLight.blend` and `output/MyLight.json` after checking the hand motion. It packs the [original score](../tools/light_music.py) into the take. At 48 kHz, five bars at 120 BPM give 480,000 stereo sample frames. The [face keys](../tools/light_face.py), [wrist and elbow keys](../tools/light_wrist.py) and [body, flight and lighting cues](../tools/catch_light.py) produce the [shot record](../shots/catch-light.json).
+
+To change the rig itself, start in a separate project copy with [FaceStudio-Camera.blend](../FaceStudio-Camera.blend) in place. Move the supplied `FaceStudio-Light.blend` aside in that copy. The [light builder](../tools/light_rig.py) refuses to overwrite it. Run the command below, then build a fresh named take.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/light_rig.py
+```
+
 ## Run the checks
 
 ```sh
@@ -66,6 +82,7 @@ blender -b --factory-startup --python-exit-code 1 -P tools/test_dance.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_trio.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_reach.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_camera_grab.py
+blender -b --factory-startup --python-exit-code 1 -P tools/test_light.py
 blender -b examples/SecondLook.blend --python-exit-code 1 -P tools/verify.py
 ```
 
@@ -75,10 +92,14 @@ The [dance check](../tools/test_dance.py) opens the bundled example and the fres
 
 The [reach check](../tools/test_reach.py) evaluates both arms over all 288 frames, including the fingertip gap and six-frame blackout. The [camera check](../tools/test_camera_grab.py) checks both wrists against their targets, measures fingertip drift during the hold and tests the tap at frame 205. The visual impression of contact still needs a camera-view check.
 
+The [light test](../tools/test_light.py) checks the master and the bundled performance, including the packed beat and the [hand check](../tools/hand_check.py). At the end it deliberately flips the right palm at frame **73**, keeping frames **72** and **74** intact. Look for `Expected rejection` followed by `PASS 06`. The test discards the flipped pose without saving it.
+
+For a saved edit of your own, use the [single-file check](catch-light.md#check-the-hand). Watch the finished movie separately to catch a thumb or wrist that looks wrong in the final view.
+
 ## Asset notices
 
 [USC ICT-FaceKit](https://github.com/USC-ICT/ICT-FaceKit) provides the generic face, internal mouth, eyes and 53 expressions. Copyright © 2020 USC Institute for Creative Technologies. The [MIT notice](../ICT-LICENSE.txt) is also embedded in the Blender files.
 
-The three data files in [source/MakeHuman](../source/MakeHuman) retain the original notices. The CC0 [base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj), [skeleton](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default.mhskel) and [weights](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw) credit Data Collection AB, Joel Palmius and Jonas Hauquier. See the [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). The cheek master adapts the hand geometry. The reach and camera masters adapt the torso, both arms, palms and fingers. FaceStudio supplies the poses, camera and animation.
+The three data files in [source/MakeHuman](../source/MakeHuman) retain the original notices. The CC0 [base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj), [skeleton](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default.mhskel) and [weights](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw) credit Data Collection AB, Joel Palmius and Jonas Hauquier. See the [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). The cheek master adapts the hand geometry. The reach, camera and light masters adapt the torso, both arms, palms and fingers. FaceStudio supplies the poses, camera and animation.
 
 Keep portraits, generated footage, credentials and working copies outside contributions. Report problems with the Blender version, the shot name and the first affected frame.

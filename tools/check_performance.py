@@ -1,4 +1,4 @@
-"""Shared checks on the portable Lesson 04 and 05 scenes."""
+"""Shared checks on the portable Lesson 04, 05 and 06 scenes."""
 import io
 import json
 from pathlib import Path
@@ -31,9 +31,12 @@ def verify_file(scene, shot=None):
     with wave.open(io.BytesIO(sound.packed_file.data), "rb") as score:
         assert score.getnchannels() == 2 and score.getsampwidth() == 2
         assert score.getframerate() == 48000 and score.getnframes() == scene.frame_end * 2000
+    if shot == "catch-light.json":
+        from hand_check import check
+        print("Hand check", check(scene), flush=True)
 
 
-def verify_panel(panel):
+def verify_panel(panel, right_only=False):
     """Exercise the frame shortcuts and selection operators without opening a window."""
     panel.register()
     scene = bpy.context.scene
@@ -41,8 +44,9 @@ def verify_panel(panel):
     for frame, _ in panel.CUES:
         assert 'FINISHED' in bpy.ops.facestudio.jump_reach(frame=frame)
         assert scene.frame_current == frame
-    for side in ('R', 'L'):
-        scene.reach_side = side
+    for side in ('R' if right_only else 'RL'):
+        if not right_only:
+            scene.reach_side = side
         for stem in ('Lift', 'Bend', 'Reach'):
             name = stem + '.' + side
             assert 'FINISHED' in bpy.ops.facestudio.select_reach(bone=name)

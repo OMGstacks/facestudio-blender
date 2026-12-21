@@ -1,8 +1,16 @@
 # FaceStudio
 
-Animate a blink, a cheek pull, a fingertip pinch or a camera move. FaceStudio is a set of **Blender 4.5 LTS** rigs with editable keyframes, articulated hands and optional control panels. Play the example scenes without installing add-ons or creating an account.
+Animate a blink, a cheek pull, a camera move or a hand catching a ball of light. FaceStudio is a set of **Blender 4.5 LTS** rigs with editable keyframes, articulated hands and optional control panels. Play the example scenes without installing add-ons or creating an account.
 
-[**Download the project ZIP**](https://github.com/OMGstacks/facestudio-blender/archive/refs/heads/main.zip) · [Setup](docs/running.md) · [01 · Cheek pull](docs/cheek-pull.md) · [02 · Face dance](docs/face-dance.md) · [03 · Three faces](docs/three-faces.md) · [04 · Screen reach](docs/screen-reach.md) · [05 · Camera grab](docs/camera-grab.md)
+[**Download the project ZIP**](https://github.com/OMGstacks/facestudio-blender/archive/refs/heads/main.zip) · [Setup](docs/running.md) · [01 · Cheek pull](docs/cheek-pull.md) · [02 · Face dance](docs/face-dance.md) · [03 · Three faces](docs/three-faces.md) · [04 · Screen reach](docs/screen-reach.md) · [05 · Camera grab](docs/camera-grab.md) · [06 · Catch the light](docs/catch-light.md)
+
+## Lesson 06 · Can an open hand hold light?
+
+Open [CatchLight.blend](examples/CatchLight.blend) and render frame **121** with **F12**. The fingers squeeze a glowing red ball. Render **145**. The fingers have opened, yet the light still sits in the palm. What keeps it there?
+
+![The palm holds the light from frame 49 through 181. Finger pressure peaks at 97 and 121, then drops to zero at 145.](docs/catch-light.svg)
+
+[Try changing one key](docs/catch-light.md) and follow the thumb through the turn. The [hand check](tools/hand_check.py) tests the rig as you build a take. The lesson shows how to check the resulting pictures for a wrist that looks backwards.
 
 ## Lesson 05 · Why does the grip look like air?
 
@@ -50,10 +58,11 @@ At 120 BPM and 24 fps, **one beat is 12 frames**. [Delay the right cheek from fr
 | [ScreenReach](examples/ScreenReach.blend) | Shoulder, elbow, wrist and finger timing with a fixed lens | 73, 133, 157, 169, 181 and 283 |
 | [CameraGrab](examples/CameraGrab.blend) | Two independent wrist locks, a roll and a lens tap | 85, 91, 121, 181, 205 and 223 |
 | [CameraEdge](examples/CameraEdge.blend) | A second way to stage the grip | Compare both camera examples at 121 |
+| [CatchLight](examples/CatchLight.blend) | A moving light, palm contact, two squeezes and a release | 49, 97, 121, 145, 181 and 193 |
 
-## Open the hand and camera panels
+## Open the hand, camera and light panels
 
-With Python 3 installed, run `python3 run.py reach` or `python3 run.py camera` from the extracted folder. Press **N** in the 3D View and choose **Reach** or **Camera Grab**. Each command opens a working copy of the animated example. On Windows use `py -3` in place of `python3`. The [setup guide](docs/running.md) includes rebuild and preview commands.
+With Python 3 installed, run `python3 run.py reach`, `python3 run.py camera` or `python3 run.py light` from the extracted folder. Press **N** in the 3D View and choose **Reach**, **Camera Grab** or **Catch Light**. Each command opens a working copy of the animated example. On Windows use `py -3` in place of `python3`. The [setup guide](docs/running.md) includes rebuild and preview commands.
 
 ## Direct a take
 
@@ -76,13 +85,13 @@ python3 run.py trio Together --together
 
 The 53 expression channels come from the USC ICT Face Model Light. The cheek rig has 15 finger joints and nine controls per hand. Eight additional shapes gather, pull and compress the skin.
 
-The [Reach rig](FaceStudio-Reach.blend) adds a clothed torso and two arms. Guide the wrists and elbows, then set individual finger bends. The [Camera rig](FaceStudio-Camera.blend) adds six camera controls and a grip target for each wrist. The rigs have no collision solver. Check fingertip contact from the side and judge the silhouette in camera view.
+The [Reach rig](FaceStudio-Reach.blend) adds a clothed torso and two arms. Guide the wrists and elbows, then set individual finger bends. The [Camera rig](FaceStudio-Camera.blend) adds six camera controls and a grip target for each wrist. The [Light rig](FaceStudio-Light.blend) lets the eyes and head track a moving light that can follow the right palm. The rigs have no collision solver. Check fingertip contact from the side and judge the silhouette in camera view.
 
 The [cheek lesson](docs/cheek-pull.md) explains the sliders, contact order and optional motion transfer. The [dance lesson](docs/face-dance.md) adds nine pose controls and shows how to time them to music. The animation runs locally. No image, voice, API key or AI service is required. You can use your own character references for an optional video experiment.
 
 ## Source and credits
 
-The FaceStudio code, including the [dance](tools/beat120.py), [trio](tools/three_beat.py), [reach](tools/reach_music.py) and [camera](tools/camera_grab_music.py) music generators, and tutorial text are available under the [MIT license](LICENSE). The original underlying assets retain their own terms.
+The FaceStudio code and tutorials are available under the [MIT license](LICENSE). This includes the [dance](tools/beat120.py), [trio](tools/three_beat.py), [reach](tools/reach_music.py), [camera](tools/camera_grab_music.py) and [light](tools/light_music.py) music generators. The original underlying assets retain their own terms.
 
 - The generic head and expression targets come from [USC ICT-FaceKit](https://github.com/USC-ICT/ICT-FaceKit/tree/da5f95a607f5e6b37755b38d3385d7f2853732e5). See the [USC MIT license](ICT-LICENSE.txt) and [contributor credits](source/ICT-CREDITS.md).
 - The upper body and hands use [MakeHuman](https://github.com/makehumancommunity/makehuman) mesh, skeleton and weighting data released under CC0. See [sources and rebuild steps](docs/source.md).

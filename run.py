@@ -16,6 +16,7 @@ LESSONS = {
     # command: (display title, example, neutral master, panel)
     "reach": ("Reach", "ScreenReach.blend", "FaceStudio-Reach.blend", "reach_panel.py"),
     "camera": ("Camera Grab", "CameraGrab.blend", "FaceStudio-Camera.blend", "grab_panel.py"),
+    "light": ("Catch Light", "CatchLight.blend", "FaceStudio-Light.blend", "light_panel.py"),
 }
 
 
@@ -119,12 +120,19 @@ def main(argv=None):
         required_files = [master, tools / "take.py", tools / "prompt.py", tools / "channels.py"]
         if params is None:
             required_files.append(tools / panel)
-            if args.command == "camera":
+            if args.command in ("camera", "light"):
                 required_files.append(tools / "reach_panel.py")
+            if args.command == "light":
+                required_files.append(tools / "hand_check.py")
         elif args.command in LESSONS:
             required_files.extend(tools / path for path in
                                   ("perform.py", "reach_rig.py", "screen_reach.py", "reach_face.py"))
-            if args.command == "camera":
+            if args.command == "light":
+                required_files.extend(tools / path for path in
+                                      ("catch_light.py", "light_rig.py", "light_wrist.py",
+                                       "light_face.py", "light_music.py", "hand_check.py",
+                                       "camera_grab.py", "grab_face.py"))
+            elif args.command == "camera":
                 required_files.extend(tools / path for path in
                                       ("camera_grab.py", "grab_face.py", "camera_grab_music.py"))
             else:

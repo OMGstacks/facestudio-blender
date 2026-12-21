@@ -1,0 +1,3220 @@
+{
+  "face": {
+    "prompt": "Follow the blue light, catch it, squeeze it pink and red, blow it toward the lens, wink and smile.",
+    "fps": 24,
+    "duration": 10,
+    "bpm": 120,
+    "markers": [
+      {
+        "t": 0.0,
+        "label": "01  Look here"
+      },
+      {
+        "t": 0.5,
+        "label": "02  Something blue"
+      },
+      {
+        "t": 1.0,
+        "label": "03  Track left"
+      },
+      {
+        "t": 1.5,
+        "label": "04  Palm up"
+      },
+      {
+        "t": 2.0,
+        "label": "05  Catch"
+      },
+      {
+        "t": 2.5,
+        "label": "06  Absorb"
+      },
+      {
+        "t": 3.0,
+        "label": "07  Settle"
+      },
+      {
+        "t": 3.5,
+        "label": "08  Did you see?"
+      },
+      {
+        "t": 4.0,
+        "label": "09  Squeeze pink"
+      },
+      {
+        "t": 4.5,
+        "label": "10  Surprise"
+      },
+      {
+        "t": 5.0,
+        "label": "11  Squeeze red"
+      },
+      {
+        "t": 5.5,
+        "label": "12  An idea"
+      },
+      {
+        "t": 6.0,
+        "label": "13  Open hand"
+      },
+      {
+        "t": 6.5,
+        "label": "14  Lift"
+      },
+      {
+        "t": 7.0,
+        "label": "15  Draw breath"
+      },
+      {
+        "t": 7.5,
+        "label": "16  Blow"
+      },
+      {
+        "t": 8.0,
+        "label": "17  Flash"
+      },
+      {
+        "t": 8.5,
+        "label": "18  Peek"
+      },
+      {
+        "t": 9.0,
+        "label": "19  Wink"
+      },
+      {
+        "t": 9.5,
+        "label": "20  Smile"
+      }
+    ],
+    "keys": [
+      {
+        "t": 0.0,
+        "v": {
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "browOuterUp_L": 0.1,
+          "browOuterUp_R": 0.1,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0,
+          "browDown_L": 0,
+          "browDown_R": 0,
+          "eyeWide_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0,
+          "eyeSquint_R": 0,
+          "eyeBlink_L": 0,
+          "eyeBlink_R": 0,
+          "jawOpen": 0,
+          "mouthFunnel": 0,
+          "mouthPucker": 0,
+          "jawForward": 0,
+          "cheekPuff_L": 0,
+          "cheekPuff_R": 0,
+          "mouthSmile_L": 0.23,
+          "mouthSmile_R": 0.23,
+          "cheekSquint_L": 0.09,
+          "cheekSquint_R": 0.09,
+          "mouthDimple_L": 0,
+          "mouthDimple_R": 0,
+          "mouthPress_L": 0,
+          "mouthPress_R": 0,
+          "mouthUpperUp_L": 0,
+          "mouthUpperUp_R": 0
+        }
+      },
+      {
+        "t": 0.20833333333333334,
+        "v": {
+          "browOuterUp_L": 0.1,
+          "browOuterUp_R": 0.1,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0,
+          "eyeWide_L": 0,
+          "eyeWide_R": 0
+        }
+      },
+      {
+        "t": 0.25,
+        "v": {
+          "mouthSmile_L": 0.22,
+          "mouthSmile_R": 0.22,
+          "cheekSquint_L": 0.08,
+          "cheekSquint_R": 0.08
+        }
+      },
+      {
+        "t": 0.2916666666666667,
+        "v": {
+          "jawOpen": 0,
+          "mouthFunnel": 0,
+          "mouthPucker": 0
+        }
+      },
+      {
+        "t": 0.3333333333333333,
+        "v": {
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0
+        }
+      },
+      {
+        "t": 0.375,
+        "v": {
+          "eyeWide_L": 0.57,
+          "eyeWide_R": 0.57
+        }
+      },
+      {
+        "t": 0.4166666666666667,
+        "v": {
+          "browOuterUp_L": 0.37,
+          "browOuterUp_R": 0.68,
+          "browInnerUp_L": 0.46,
+          "browInnerUp_R": 0.46
+        }
+      },
+      {
+        "t": 0.5,
+        "v": {
+          "mouthSmile_L": 0,
+          "mouthSmile_R": 0,
+          "cheekSquint_L": 0,
+          "cheekSquint_R": 0
+        }
+      },
+      {
+        "t": 0.5833333333333334,
+        "v": {
+          "yaw": -10,
+          "pitch": 7,
+          "roll": -3
+        }
+      },
+      {
+        "t": 0.625,
+        "v": {
+          "jawOpen": 0.16,
+          "mouthFunnel": 0.23,
+          "mouthPucker": 0.1
+        }
+      },
+      {
+        "t": 0.7083333333333334,
+        "v": {
+          "browOuterUp_L": 0.52,
+          "browOuterUp_R": 0.52,
+          "browInnerUp_L": 0.39,
+          "browInnerUp_R": 0.39,
+          "browDown_L": 0
+        }
+      },
+      {
+        "t": 0.75,
+        "v": {
+          "eyeWide_L": 0.26,
+          "eyeWide_R": 0.26,
+          "eyeSquint_L": 0,
+          "eyeSquint_R": 0
+        }
+      },
+      {
+        "t": 0.7916666666666666,
+        "v": {
+          "yaw": -8,
+          "pitch": 8,
+          "roll": -2
+        }
+      },
+      {
+        "t": 0.9583333333333334,
+        "v": {
+          "jawOpen": 0.09,
+          "mouthFunnel": 0.07,
+          "mouthPucker": 0,
+          "mouthDimple_R": 0,
+          "mouthPress_L": 0,
+          "mouthPress_R": 0
+        }
+      },
+      {
+        "t": 1.0416666666666667,
+        "v": {
+          "browOuterUp_L": 0.06,
+          "browOuterUp_R": 0.56,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0.28,
+          "browDown_L": 0.33
+        }
+      },
+      {
+        "t": 1.1666666666666667,
+        "v": {
+          "yaw": -18,
+          "pitch": 4,
+          "roll": -6,
+          "eyeWide_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.32,
+          "eyeSquint_R": 0.14
+        }
+      },
+      {
+        "t": 1.2916666666666667,
+        "v": {
+          "jawOpen": 0,
+          "mouthFunnel": 0,
+          "mouthDimple_R": 0.26,
+          "mouthPress_L": 0.25,
+          "mouthPress_R": 0.25
+        }
+      },
+      {
+        "t": 1.3333333333333333,
+        "v": {
+          "eyeBlink_L": 0,
+          "eyeBlink_R": 0
+        }
+      },
+      {
+        "t": 1.375,
+        "v": {
+          "browOuterUp_L": 0,
+          "browOuterUp_R": 0.31,
+          "browInnerUp_R": 0,
+          "browDown_L": 0.42,
+          "browDown_R": 0
+        }
+      },
+      {
+        "t": 1.4166666666666667,
+        "v": {
+          "yaw": -19,
+          "pitch": 1,
+          "roll": -7,
+          "eyeBlink_L": 1,
+          "eyeBlink_R": 1
+        }
+      },
+      {
+        "t": 1.4583333333333333,
+        "v": {
+          "eyeBlink_L": 0.92,
+          "eyeBlink_R": 0.92
+        }
+      },
+      {
+        "t": 1.5416666666666667,
+        "v": {
+          "eyeWide_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.11,
+          "eyeSquint_R": 0.11
+        }
+      },
+      {
+        "t": 1.5833333333333333,
+        "v": {
+          "eyeBlink_L": 0,
+          "eyeBlink_R": 0
+        }
+      },
+      {
+        "t": 1.7083333333333333,
+        "v": {
+          "yaw": -17,
+          "pitch": -6,
+          "roll": -4,
+          "jawOpen": 0.04,
+          "mouthFunnel": 0.08,
+          "mouthPucker": 0
+        }
+      },
+      {
+        "t": 1.75,
+        "v": {
+          "browOuterUp_L": 0.09,
+          "browOuterUp_R": 0.09,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0,
+          "browDown_L": 0.19,
+          "browDown_R": 0.19,
+          "mouthDimple_R": 0,
+          "mouthPress_L": 0,
+          "mouthPress_R": 0
+        }
+      },
+      {
+        "t": 1.9166666666666667,
+        "v": {
+          "eyeWide_L": 0.14,
+          "eyeWide_R": 0.14,
+          "eyeSquint_L": 0,
+          "eyeSquint_R": 0
+        }
+      },
+      {
+        "t": 2.0,
+        "v": {
+          "yaw": -16,
+          "pitch": -13,
+          "roll": 0,
+          "browOuterUp_L": 0.27,
+          "browOuterUp_R": 0.27,
+          "browInnerUp_L": 0.18,
+          "browInnerUp_R": 0.18,
+          "browDown_L": 0,
+          "browDown_R": 0,
+          "jawOpen": 0.13,
+          "mouthFunnel": 0.21,
+          "mouthPucker": 0.18,
+          "jawForward": 0
+        }
+      },
+      {
+        "t": 2.125,
+        "v": {
+          "eyeWide_L": 0.52,
+          "eyeWide_R": 0.52
+        }
+      },
+      {
+        "t": 2.2083333333333335,
+        "v": {
+          "browOuterUp_L": 0.61,
+          "browOuterUp_R": 0.61,
+          "browInnerUp_L": 0.55,
+          "browInnerUp_R": 0.55
+        }
+      },
+      {
+        "t": 2.25,
+        "v": {
+          "jawOpen": 0.28,
+          "mouthFunnel": 0.53,
+          "mouthPucker": 0.38,
+          "jawForward": 0.07
+        }
+      },
+      {
+        "t": 2.2916666666666665,
+        "v": {
+          "yaw": -18,
+          "pitch": -18,
+          "roll": 3
+        }
+      },
+      {
+        "t": 2.5,
+        "v": {
+          "mouthSmile_L": 0,
+          "mouthSmile_R": 0,
+          "cheekSquint_L": 0,
+          "cheekSquint_R": 0,
+          "mouthDimple_R": 0
+        }
+      },
+      {
+        "t": 2.5416666666666665,
+        "v": {
+          "browOuterUp_L": 0.39,
+          "browOuterUp_R": 0.39,
+          "browInnerUp_L": 0.28,
+          "browInnerUp_R": 0.28,
+          "eyeWide_L": 0.18,
+          "eyeWide_R": 0.18,
+          "eyeSquint_L": 0,
+          "eyeSquint_R": 0
+        }
+      },
+      {
+        "t": 2.5833333333333335,
+        "v": {
+          "jawOpen": 0.14,
+          "mouthFunnel": 0.28,
+          "mouthPucker": 0.15,
+          "jawForward": 0
+        }
+      },
+      {
+        "t": 2.625,
+        "v": {
+          "yaw": -17,
+          "pitch": -11,
+          "roll": 5
+        }
+      },
+      {
+        "t": 2.9166666666666665,
+        "v": {
+          "jawOpen": 0.05,
+          "mouthFunnel": 0,
+          "mouthPucker": 0
+        }
+      },
+      {
+        "t": 2.9583333333333335,
+        "v": {
+          "mouthSmile_L": 0.17,
+          "mouthSmile_R": 0.51,
+          "cheekSquint_L": 0.09,
+          "cheekSquint_R": 0.23,
+          "mouthDimple_L": 0,
+          "mouthDimple_R": 0.26
+        }
+      },
+      {
+        "t": 3.0,
+        "v": {
+          "yaw": -15,
+          "pitch": -14,
+          "roll": 6,
+          "browOuterUp_L": 0.12,
+          "browOuterUp_R": 0.41,
+          "browInnerUp_L": 0.06,
+          "browInnerUp_R": 0.22,
+          "eyeWide_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.1,
+          "eyeSquint_R": 0.1
+        }
+      },
+      {
+        "t": 3.125,
+        "v": {
+          "eyeBlink_L": 0,
+          "eyeBlink_R": 0
+        }
+      },
+      {
+        "t": 3.2083333333333335,
+        "v": {
+          "eyeBlink_L": 1,
+          "eyeBlink_R": 1
+        }
+      },
+      {
+        "t": 3.25,
+        "v": {
+          "yaw": -15,
+          "pitch": -13,
+          "roll": 6,
+          "eyeBlink_L": 0.94,
+          "eyeBlink_R": 0.94
+        }
+      },
+      {
+        "t": 3.2916666666666665,
+        "v": {
+          "browOuterUp_L": 0.29,
+          "browOuterUp_R": 0.38,
+          "browInnerUp_L": 0.13,
+          "browInnerUp_R": 0.13,
+          "browDown_R": 0
+        }
+      },
+      {
+        "t": 3.375,
+        "v": {
+          "eyeBlink_L": 0,
+          "eyeBlink_R": 0
+        }
+      },
+      {
+        "t": 3.4166666666666665,
+        "v": {
+          "jawOpen": 0
+        }
+      },
+      {
+        "t": 3.4583333333333335,
+        "v": {
+          "eyeWide_L": 0.22,
+          "eyeSquint_L": 0,
+          "eyeSquint_R": 0.26
+        }
+      },
+      {
+        "t": 3.5,
+        "v": {
+          "browOuterUp_L": 0.73,
+          "browOuterUp_R": 0.1,
+          "browInnerUp_L": 0.42,
+          "browInnerUp_R": 0,
+          "browDown_R": 0.22,
+          "mouthSmile_L": 0.29,
+          "mouthSmile_R": 0.73,
+          "cheekSquint_L": 0.1,
+          "cheekSquint_R": 0.32,
+          "mouthDimple_L": 0.08,
+          "mouthDimple_R": 0.38
+        }
+      },
+      {
+        "t": 3.5833333333333335,
+        "v": {
+          "yaw": -5,
+          "pitch": -4,
+          "roll": 4
+        }
+      },
+      {
+        "t": 3.6666666666666665,
+        "v": {
+          "eyeWide_L": 0.21,
+          "eyeSquint_L": 0,
+          "eyeSquint_R": 0.22
+        }
+      },
+      {
+        "t": 3.7083333333333335,
+        "v": {
+          "yaw": -5,
+          "pitch": -4,
+          "roll": 4,
+          "browOuterUp_L": 0.66,
+          "browOuterUp_R": 0.08,
+          "browInnerUp_L": 0.29,
+          "browDown_L": 0,
+          "browDown_R": 0.21,
+          "mouthSmile_L": 0.26,
+          "mouthSmile_R": 0.65,
+          "cheekSquint_L": 0.09,
+          "cheekSquint_R": 0.3,
+          "mouthDimple_L": 0.08,
+          "mouthDimple_R": 0.34,
+          "mouthPress_L": 0,
+          "mouthPress_R": 0
+        }
+      },
+      {
+        "t": 3.9583333333333335,
+        "v": {
+          "browOuterUp_L": 0,
+          "browOuterUp_R": 0,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0,
+          "browDown_L": 0.26,
+          "browDown_R": 0.26,
+          "eyeWide_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.3,
+          "eyeSquint_R": 0.3,
+          "mouthSmile_L": 0,
+          "mouthSmile_R": 0,
+          "cheekSquint_L": 0,
+          "cheekSquint_R": 0,
+          "mouthDimple_L": 0,
+          "mouthDimple_R": 0,
+          "mouthPress_L": 0.34,
+          "mouthPress_R": 0.34
+        }
+      },
+      {
+        "t": 4.0,
+        "v": {
+          "yaw": -15,
+          "pitch": -14,
+          "roll": -2,
+          "jawOpen": 0,
+          "mouthFunnel": 0,
+          "mouthPucker": 0,
+          "jawForward": 0
+        }
+      },
+      {
+        "t": 4.125,
+        "v": {
+          "mouthPress_L": 0,
+          "mouthPress_R": 0
+        }
+      },
+      {
+        "t": 4.166666666666667,
+        "v": {
+          "browOuterUp_L": 0.62,
+          "browOuterUp_R": 0.62,
+          "browInnerUp_L": 0.5,
+          "browInnerUp_R": 0.5,
+          "browDown_L": 0,
+          "browDown_R": 0,
+          "eyeWide_L": 0.58,
+          "eyeWide_R": 0.58,
+          "eyeSquint_L": 0,
+          "eyeSquint_R": 0
+        }
+      },
+      {
+        "t": 4.208333333333333,
+        "v": {
+          "yaw": -12,
+          "pitch": -8,
+          "roll": -4,
+          "jawOpen": 0.32,
+          "mouthFunnel": 0.57,
+          "mouthPucker": 0.41,
+          "jawForward": 0.1
+        }
+      },
+      {
+        "t": 4.458333333333333,
+        "v": {
+          "browOuterUp_L": 0.41,
+          "browOuterUp_R": 0.41,
+          "browInnerUp_L": 0.28,
+          "browInnerUp_R": 0.28,
+          "browDown_L": 0,
+          "browDown_R": 0
+        }
+      },
+      {
+        "t": 4.5,
+        "v": {
+          "eyeWide_L": 0.17,
+          "eyeWide_R": 0.17,
+          "eyeSquint_L": 0,
+          "eyeSquint_R": 0,
+          "jawOpen": 0.14,
+          "mouthFunnel": 0.26,
+          "mouthPucker": 0.19,
+          "jawForward": 0
+        }
+      },
+      {
+        "t": 4.541666666666667,
+        "v": {
+          "yaw": -16,
+          "pitch": -12,
+          "roll": -5,
+          "cheekSquint_L": 0,
+          "cheekSquint_R": 0,
+          "mouthPress_L": 0,
+          "mouthPress_R": 0
+        }
+      },
+      {
+        "t": 4.75,
+        "v": {
+          "browOuterUp_L": 0,
+          "browOuterUp_R": 0,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0,
+          "browDown_L": 0.26,
+          "browDown_R": 0.5
+        }
+      },
+      {
+        "t": 4.791666666666667,
+        "v": {
+          "jawOpen": 0,
+          "mouthFunnel": 0,
+          "mouthPucker": 0
+        }
+      },
+      {
+        "t": 4.833333333333333,
+        "v": {
+          "yaw": -18,
+          "pitch": -14,
+          "roll": -5,
+          "eyeWide_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.23,
+          "eyeSquint_R": 0.4
+        }
+      },
+      {
+        "t": 4.875,
+        "v": {
+          "cheekSquint_L": 0.14,
+          "cheekSquint_R": 0.14,
+          "mouthPress_L": 0.51,
+          "mouthPress_R": 0.51
+        }
+      },
+      {
+        "t": 4.958333333333333,
+        "v": {
+          "browOuterUp_L": 0,
+          "browOuterUp_R": 0,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0,
+          "browDown_L": 0.4,
+          "browDown_R": 0.4
+        }
+      },
+      {
+        "t": 5.0,
+        "v": {
+          "yaw": -18,
+          "pitch": -16,
+          "roll": -3,
+          "eyeWide_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.29,
+          "eyeSquint_R": 0.29,
+          "jawOpen": 0,
+          "mouthFunnel": 0,
+          "mouthSmile_L": 0,
+          "mouthSmile_R": 0,
+          "cheekSquint_L": 0,
+          "cheekSquint_R": 0,
+          "mouthPress_L": 0.37,
+          "mouthPress_R": 0.37,
+          "mouthUpperUp_L": 0,
+          "mouthUpperUp_R": 0
+        }
+      },
+      {
+        "t": 5.166666666666667,
+        "v": {
+          "browOuterUp_L": 0.58,
+          "browOuterUp_R": 0.58,
+          "browInnerUp_L": 0.41,
+          "browInnerUp_R": 0.41,
+          "browDown_L": 0,
+          "browDown_R": 0,
+          "eyeWide_L": 0.54,
+          "eyeWide_R": 0.54,
+          "eyeSquint_L": 0,
+          "eyeSquint_R": 0
+        }
+      },
+      {
+        "t": 5.208333333333333,
+        "v": {
+          "yaw": -13,
+          "pitch": -7,
+          "roll": 1,
+          "jawOpen": 0.39,
+          "mouthFunnel": 0.12,
+          "mouthSmile_L": 0.54,
+          "mouthSmile_R": 0.54,
+          "cheekSquint_L": 0.23,
+          "cheekSquint_R": 0.23,
+          "mouthPress_L": 0,
+          "mouthPress_R": 0,
+          "mouthUpperUp_L": 0.1,
+          "mouthUpperUp_R": 0.1
+        }
+      },
+      {
+        "t": 5.416666666666667,
+        "v": {
+          "yaw": -12,
+          "pitch": -9,
+          "roll": 2,
+          "browOuterUp_L": 0.37,
+          "browOuterUp_R": 0.37,
+          "browInnerUp_L": 0.25,
+          "browInnerUp_R": 0.25,
+          "browDown_L": 0,
+          "eyeWide_L": 0.13,
+          "eyeWide_R": 0.13,
+          "eyeSquint_L": 0
+        }
+      },
+      {
+        "t": 5.458333333333333,
+        "v": {
+          "jawOpen": 0.13,
+          "mouthFunnel": 0,
+          "mouthSmile_L": 0.67,
+          "mouthSmile_R": 0.67,
+          "cheekSquint_L": 0.29,
+          "cheekSquint_R": 0.29,
+          "mouthDimple_L": 0,
+          "mouthDimple_R": 0,
+          "mouthUpperUp_L": 0.07,
+          "mouthUpperUp_R": 0.07
+        }
+      },
+      {
+        "t": 5.666666666666667,
+        "v": {
+          "browOuterUp_L": 0.09,
+          "browOuterUp_R": 0.73,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0.47,
+          "browDown_L": 0.35
+        }
+      },
+      {
+        "t": 5.708333333333333,
+        "v": {
+          "yaw": -3,
+          "pitch": -2,
+          "roll": 6,
+          "eyeWide_L": 0,
+          "eyeWide_R": 0.17,
+          "eyeSquint_L": 0.31,
+          "eyeSquint_R": 0,
+          "jawOpen": 0
+        }
+      },
+      {
+        "t": 5.75,
+        "v": {
+          "mouthSmile_L": 0.81,
+          "mouthSmile_R": 0.29,
+          "cheekSquint_L": 0.42,
+          "cheekSquint_R": 0.11,
+          "mouthDimple_L": 0.4,
+          "mouthDimple_R": 0.05,
+          "mouthUpperUp_L": 0,
+          "mouthUpperUp_R": 0
+        }
+      },
+      {
+        "t": 5.916666666666667,
+        "v": {
+          "yaw": -2,
+          "pitch": 0,
+          "roll": 7,
+          "browOuterUp_L": 0,
+          "browOuterUp_R": 0.69,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0.35,
+          "browDown_L": 0.42
+        }
+      },
+      {
+        "t": 5.958333333333333,
+        "v": {
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.39,
+          "eyeSquint_R": 0.12,
+          "eyeBlink_L": 0,
+          "eyeBlink_R": 0,
+          "mouthSmile_L": 0.84,
+          "mouthSmile_R": 0.26,
+          "cheekSquint_L": 0.45,
+          "cheekSquint_R": 0.12,
+          "mouthDimple_L": 0.38,
+          "mouthDimple_R": 0.06
+        }
+      },
+      {
+        "t": 6.041666666666667,
+        "v": {
+          "eyeBlink_L": 1,
+          "eyeBlink_R": 1
+        }
+      },
+      {
+        "t": 6.083333333333333,
+        "v": {
+          "eyeBlink_L": 0.9,
+          "eyeBlink_R": 0.9
+        }
+      },
+      {
+        "t": 6.166666666666667,
+        "v": {
+          "jawOpen": 0,
+          "mouthFunnel": 0,
+          "mouthPucker": 0
+        }
+      },
+      {
+        "t": 6.208333333333333,
+        "v": {
+          "eyeBlink_L": 0,
+          "eyeBlink_R": 0
+        }
+      },
+      {
+        "t": 6.25,
+        "v": {
+          "yaw": -12,
+          "pitch": -13,
+          "roll": 2,
+          "browOuterUp_L": 0.25,
+          "browOuterUp_R": 0.25,
+          "browInnerUp_L": 0.09,
+          "browInnerUp_R": 0.09,
+          "browDown_L": 0,
+          "eyeSquint_L": 0.1,
+          "eyeSquint_R": 0.1,
+          "mouthSmile_L": 0.52,
+          "mouthSmile_R": 0.28,
+          "cheekSquint_L": 0.27,
+          "cheekSquint_R": 0.11,
+          "mouthDimple_L": 0,
+          "mouthDimple_R": 0
+        }
+      },
+      {
+        "t": 6.541666666666667,
+        "v": {
+          "yaw": -10,
+          "pitch": -12,
+          "roll": -2,
+          "jawOpen": 0.05,
+          "mouthFunnel": 0.08,
+          "mouthPucker": 0.07
+        }
+      },
+      {
+        "t": 6.583333333333333,
+        "v": {
+          "mouthSmile_L": 0,
+          "mouthSmile_R": 0,
+          "cheekSquint_L": 0,
+          "cheekSquint_R": 0
+        }
+      },
+      {
+        "t": 6.708333333333333,
+        "v": {
+          "browOuterUp_L": 0.15,
+          "browOuterUp_R": 0.15,
+          "browInnerUp_L": 0.24,
+          "browInnerUp_R": 0.24
+        }
+      },
+      {
+        "t": 6.75,
+        "v": {
+          "eyeWide_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.17,
+          "eyeSquint_R": 0.17
+        }
+      },
+      {
+        "t": 6.833333333333333,
+        "v": {
+          "jawOpen": 0.12,
+          "mouthFunnel": 0.24,
+          "mouthPucker": 0.17
+        }
+      },
+      {
+        "t": 6.875,
+        "v": {
+          "yaw": -7,
+          "pitch": -9,
+          "roll": -3
+        }
+      },
+      {
+        "t": 7.041666666666667,
+        "v": {
+          "browOuterUp_L": 0.57,
+          "browOuterUp_R": 0.57,
+          "browInnerUp_L": 0.41,
+          "browInnerUp_R": 0.41,
+          "eyeWide_L": 0.31,
+          "eyeWide_R": 0.31,
+          "eyeSquint_L": 0,
+          "eyeSquint_R": 0,
+          "jawOpen": 0.36,
+          "mouthFunnel": 0.48,
+          "mouthPucker": 0.19,
+          "jawForward": 0
+        }
+      },
+      {
+        "t": 7.166666666666667,
+        "v": {
+          "yaw": -6,
+          "pitch": -5,
+          "roll": -2,
+          "cheekPuff_L": 0,
+          "cheekPuff_R": 0
+        }
+      },
+      {
+        "t": 7.208333333333333,
+        "v": {
+          "jawOpen": 0.14,
+          "mouthFunnel": 0.25,
+          "mouthPucker": 0.29,
+          "jawForward": 0.05,
+          "mouthPress_L": 0,
+          "mouthPress_R": 0
+        }
+      },
+      {
+        "t": 7.291666666666667,
+        "v": {
+          "browOuterUp_L": 0.47,
+          "browOuterUp_R": 0.47,
+          "browInnerUp_L": 0.26,
+          "browInnerUp_R": 0.26,
+          "browDown_L": 0,
+          "browDown_R": 0,
+          "eyeWide_L": 0.13,
+          "eyeWide_R": 0.13,
+          "eyeSquint_L": 0,
+          "eyeSquint_R": 0,
+          "cheekPuff_L": 0.47,
+          "cheekPuff_R": 0.47
+        }
+      },
+      {
+        "t": 7.333333333333333,
+        "v": {
+          "yaw": -6,
+          "pitch": -4,
+          "roll": -2,
+          "jawOpen": 0.01,
+          "mouthFunnel": 0.08,
+          "mouthPucker": 0.47,
+          "jawForward": 0.12,
+          "mouthPress_L": 0.2,
+          "mouthPress_R": 0.2
+        }
+      },
+      {
+        "t": 7.416666666666667,
+        "v": {
+          "jawOpen": 0.01,
+          "mouthFunnel": 0.12,
+          "mouthPucker": 0.6,
+          "jawForward": 0.22,
+          "cheekPuff_L": 0.89,
+          "cheekPuff_R": 0.89,
+          "mouthPress_L": 0.14,
+          "mouthPress_R": 0.14
+        }
+      },
+      {
+        "t": 7.5,
+        "v": {
+          "jawOpen": 0.14,
+          "mouthFunnel": 0.65,
+          "mouthPucker": 0.86,
+          "jawForward": 0.34,
+          "cheekPuff_L": 0.8,
+          "cheekPuff_R": 0.8,
+          "mouthPress_L": 0,
+          "mouthPress_R": 0
+        }
+      },
+      {
+        "t": 7.541666666666667,
+        "v": {
+          "yaw": -7,
+          "pitch": -11,
+          "roll": 0,
+          "browOuterUp_L": 0.04,
+          "browOuterUp_R": 0.04,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0,
+          "browDown_L": 0.32,
+          "browDown_R": 0.32,
+          "eyeWide_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.45,
+          "eyeSquint_R": 0.45
+        }
+      },
+      {
+        "t": 7.666666666666667,
+        "v": {
+          "cheekPuff_L": 0.39,
+          "cheekPuff_R": 0.39
+        }
+      },
+      {
+        "t": 7.708333333333333,
+        "v": {
+          "jawOpen": 0.13,
+          "mouthFunnel": 0.67,
+          "mouthPucker": 0.89,
+          "jawForward": 0.32
+        }
+      },
+      {
+        "t": 7.75,
+        "v": {
+          "yaw": -5,
+          "pitch": -8,
+          "roll": 0
+        }
+      },
+      {
+        "t": 7.791666666666667,
+        "v": {
+          "eyeSquint_L": 0.35,
+          "eyeSquint_R": 0.35
+        }
+      },
+      {
+        "t": 7.875,
+        "v": {
+          "browOuterUp_L": 0.08,
+          "browOuterUp_R": 0.08,
+          "browDown_L": 0.23,
+          "browDown_R": 0.23,
+          "cheekPuff_L": 0.08,
+          "cheekPuff_R": 0.08
+        }
+      },
+      {
+        "t": 7.916666666666667,
+        "v": {
+          "yaw": -3,
+          "pitch": -2,
+          "roll": 1,
+          "eyeBlink_L": 0,
+          "eyeBlink_R": 0,
+          "jawOpen": 0.12,
+          "mouthFunnel": 0.53,
+          "mouthPucker": 0.79,
+          "jawForward": 0.24,
+          "cheekSquint_L": 0,
+          "cheekSquint_R": 0
+        }
+      },
+      {
+        "t": 7.958333333333333,
+        "v": {
+          "eyeSquint_L": 0.48,
+          "eyeSquint_R": 0.48,
+          "cheekPuff_L": 0,
+          "cheekPuff_R": 0
+        }
+      },
+      {
+        "t": 8.0,
+        "v": {
+          "eyeBlink_L": 1,
+          "eyeBlink_R": 1
+        }
+      },
+      {
+        "t": 8.041666666666666,
+        "v": {
+          "browOuterUp_L": 0,
+          "browOuterUp_R": 0,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0,
+          "browDown_L": 0.49,
+          "browDown_R": 0.49
+        }
+      },
+      {
+        "t": 8.083333333333334,
+        "v": {
+          "yaw": -2,
+          "pitch": 5,
+          "roll": 2,
+          "jawOpen": 0.06,
+          "mouthFunnel": 0.15,
+          "mouthPucker": 0.22,
+          "jawForward": 0,
+          "mouthSmile_L": 0,
+          "mouthSmile_R": 0,
+          "cheekSquint_L": 0.2,
+          "cheekSquint_R": 0.2
+        }
+      },
+      {
+        "t": 8.125,
+        "v": {
+          "eyeBlink_L": 1,
+          "eyeBlink_R": 1
+        }
+      },
+      {
+        "t": 8.166666666666666,
+        "v": {
+          "eyeWide_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.25,
+          "eyeSquint_R": 0.25
+        }
+      },
+      {
+        "t": 8.25,
+        "v": {
+          "browOuterUp_L": 0.46,
+          "browOuterUp_R": 0.46,
+          "browInnerUp_L": 0.36,
+          "browInnerUp_R": 0.36,
+          "browDown_L": 0,
+          "browDown_R": 0,
+          "eyeBlink_L": 0.22,
+          "eyeBlink_R": 0.22,
+          "jawOpen": 0.12,
+          "mouthFunnel": 0,
+          "mouthPucker": 0,
+          "mouthSmile_L": 0.24,
+          "mouthSmile_R": 0.24,
+          "cheekSquint_L": 0.12,
+          "cheekSquint_R": 0.12,
+          "mouthUpperUp_L": 0,
+          "mouthUpperUp_R": 0
+        }
+      },
+      {
+        "t": 8.333333333333334,
+        "v": {
+          "yaw": -2,
+          "pitch": 1,
+          "roll": 1
+        }
+      },
+      {
+        "t": 8.375,
+        "v": {
+          "eyeBlink_L": 0,
+          "eyeBlink_R": 0
+        }
+      },
+      {
+        "t": 8.416666666666666,
+        "v": {
+          "eyeWide_L": 0.54,
+          "eyeWide_R": 0.54,
+          "eyeSquint_L": 0,
+          "eyeSquint_R": 0
+        }
+      },
+      {
+        "t": 8.458333333333334,
+        "v": {
+          "browOuterUp_L": 0.64,
+          "browOuterUp_R": 0.64,
+          "browInnerUp_L": 0.48,
+          "browInnerUp_R": 0.48,
+          "jawOpen": 0.28
+        }
+      },
+      {
+        "t": 8.583333333333334,
+        "v": {
+          "yaw": -3,
+          "pitch": -1,
+          "roll": 0,
+          "mouthSmile_L": 0.87,
+          "mouthSmile_R": 0.87,
+          "cheekSquint_L": 0.38,
+          "cheekSquint_R": 0.38,
+          "mouthUpperUp_L": 0.12,
+          "mouthUpperUp_R": 0.12
+        }
+      },
+      {
+        "t": 8.75,
+        "v": {
+          "browOuterUp_L": 0.32,
+          "browOuterUp_R": 0.32,
+          "browInnerUp_L": 0.17,
+          "browInnerUp_R": 0.17,
+          "browDown_L": 0,
+          "eyeWide_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.18,
+          "eyeSquint_R": 0.18,
+          "jawOpen": 0.16
+        }
+      },
+      {
+        "t": 8.791666666666666,
+        "v": {
+          "yaw": -2,
+          "pitch": 1,
+          "roll": 2,
+          "mouthSmile_L": 0.81,
+          "mouthSmile_R": 0.81,
+          "cheekSquint_L": 0.38,
+          "cheekSquint_R": 0.38,
+          "mouthDimple_L": 0,
+          "mouthDimple_R": 0,
+          "mouthUpperUp_L": 0.07,
+          "mouthUpperUp_R": 0.07
+        }
+      },
+      {
+        "t": 8.833333333333334,
+        "v": {
+          "eyeBlink_L": 0
+        }
+      },
+      {
+        "t": 9.0,
+        "v": {
+          "yaw": 1,
+          "pitch": -4,
+          "roll": 8,
+          "browOuterUp_L": 0,
+          "browOuterUp_R": 0.75,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0.45,
+          "browDown_L": 0.34,
+          "eyeWide_R": 0.19,
+          "eyeSquint_L": 0.2,
+          "eyeSquint_R": 0,
+          "eyeBlink_L": 1,
+          "jawOpen": 0.03,
+          "mouthSmile_L": 0.96,
+          "mouthSmile_R": 0.47,
+          "cheekSquint_L": 0.62,
+          "cheekSquint_R": 0.21,
+          "mouthDimple_L": 0.35,
+          "mouthDimple_R": 0.05,
+          "mouthUpperUp_L": 0,
+          "mouthUpperUp_R": 0
+        }
+      },
+      {
+        "t": 9.125,
+        "v": {
+          "yaw": 1,
+          "pitch": -3,
+          "roll": 8,
+          "browOuterUp_L": 0,
+          "browOuterUp_R": 0.68,
+          "browInnerUp_L": 0,
+          "browInnerUp_R": 0.34,
+          "browDown_L": 0.29,
+          "eyeBlink_L": 1,
+          "mouthSmile_L": 0.93,
+          "mouthSmile_R": 0.53,
+          "cheekSquint_L": 0.54,
+          "cheekSquint_R": 0.26,
+          "mouthDimple_L": 0.31,
+          "mouthDimple_R": 0.06,
+          "mouthUpperUp_L": 0,
+          "mouthUpperUp_R": 0
+        }
+      },
+      {
+        "t": 9.166666666666666,
+        "v": {
+          "eyeWide_R": 0.12,
+          "eyeSquint_L": 0.14,
+          "eyeSquint_R": 0,
+          "jawOpen": 0.05
+        }
+      },
+      {
+        "t": 9.291666666666666,
+        "v": {
+          "eyeBlink_L": 0
+        }
+      },
+      {
+        "t": 9.333333333333334,
+        "v": {
+          "yaw": -2,
+          "pitch": 1,
+          "roll": 4,
+          "jawOpen": 0.18,
+          "mouthSmile_L": 0.91,
+          "mouthSmile_R": 0.91,
+          "cheekSquint_L": 0.46,
+          "cheekSquint_R": 0.46,
+          "mouthDimple_L": 0,
+          "mouthDimple_R": 0,
+          "mouthUpperUp_L": 0.12,
+          "mouthUpperUp_R": 0.12
+        }
+      },
+      {
+        "t": 9.5,
+        "v": {
+          "pitch": 0,
+          "roll": 3,
+          "browOuterUp_L": 0.23,
+          "browOuterUp_R": 0.39,
+          "browInnerUp_L": 0.1,
+          "browInnerUp_R": 0.1,
+          "browDown_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.2,
+          "eyeSquint_R": 0.2,
+          "jawOpen": 0.09,
+          "mouthSmile_L": 0.86,
+          "mouthSmile_R": 0.79,
+          "cheekSquint_L": 0.39,
+          "cheekSquint_R": 0.39,
+          "mouthDimple_L": 0.22,
+          "mouthDimple_R": 0.12,
+          "mouthUpperUp_L": 0.07,
+          "mouthUpperUp_R": 0.07
+        }
+      },
+      {
+        "t": 9.958333333333334,
+        "v": {
+          "yaw": -2,
+          "pitch": 0,
+          "roll": 3,
+          "browOuterUp_L": 0.23,
+          "browOuterUp_R": 0.39,
+          "browInnerUp_L": 0.1,
+          "browInnerUp_R": 0.1,
+          "browDown_L": 0,
+          "browDown_R": 0,
+          "eyeWide_L": 0,
+          "eyeWide_R": 0,
+          "eyeSquint_L": 0.2,
+          "eyeSquint_R": 0.2,
+          "eyeBlink_L": 0,
+          "eyeBlink_R": 0,
+          "jawOpen": 0.09,
+          "mouthFunnel": 0,
+          "mouthPucker": 0,
+          "jawForward": 0,
+          "cheekPuff_L": 0,
+          "cheekPuff_R": 0,
+          "mouthSmile_L": 0.86,
+          "mouthSmile_R": 0.79,
+          "cheekSquint_L": 0.39,
+          "cheekSquint_R": 0.39,
+          "mouthDimple_L": 0.22,
+          "mouthDimple_R": 0.12,
+          "mouthPress_L": 0,
+          "mouthPress_R": 0,
+          "mouthUpperUp_L": 0.07,
+          "mouthUpperUp_R": 0.07
+        }
+      }
+    ]
+  },
+  "body": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      12,
+      0.04,
+      -0.06,
+      1,
+      0.02,
+      0
+    ],
+    [
+      26,
+      0.13,
+      0.07,
+      2,
+      0.03,
+      -0.07
+    ],
+    [
+      41,
+      0.21,
+      0.13,
+      4,
+      0.13,
+      -0.06
+    ],
+    [
+      49,
+      0.22,
+      0.1,
+      3,
+      0.16,
+      -0.07
+    ],
+    [
+      55,
+      0.21,
+      0.15,
+      3,
+      -0.04,
+      -0.13
+    ],
+    [
+      63,
+      0.21,
+      0.03,
+      2,
+      0.13,
+      -0.03
+    ],
+    [
+      73,
+      0.19,
+      0.07,
+      2,
+      0.06,
+      0
+    ],
+    [
+      85,
+      0.14,
+      0.13,
+      4,
+      0.09,
+      0.02
+    ],
+    [
+      94,
+      0.16,
+      0.15,
+      4,
+      0.04,
+      -0.02
+    ],
+    [
+      98,
+      0.19,
+      -0.01,
+      3,
+      0.16,
+      0.04
+    ],
+    [
+      105,
+      0.19,
+      0.06,
+      3,
+      0.04,
+      -0.02
+    ],
+    [
+      115,
+      0.23,
+      0.15,
+      3,
+      0.08,
+      0
+    ],
+    [
+      122,
+      0.21,
+      -0.06,
+      2,
+      0.17,
+      0.07
+    ],
+    [
+      130,
+      0.2,
+      0.04,
+      4,
+      0.07,
+      -0.04
+    ],
+    [
+      141,
+      0.18,
+      0.12,
+      4,
+      0.14,
+      -0.01
+    ],
+    [
+      148,
+      0.18,
+      0.11,
+      3,
+      0.04,
+      -0.04
+    ],
+    [
+      161,
+      0.12,
+      0.27,
+      5,
+      0.15,
+      -0.04
+    ],
+    [
+      170,
+      0.09,
+      0.18,
+      4,
+      0.21,
+      0.09
+    ],
+    [
+      177,
+      0.08,
+      0.17,
+      4,
+      0.22,
+      0.1
+    ],
+    [
+      184,
+      0.06,
+      0.38,
+      5,
+      0.1,
+      -0.03
+    ],
+    [
+      191,
+      0.05,
+      0.31,
+      4,
+      0.09,
+      -0.04
+    ],
+    [
+      197,
+      0.05,
+      -0.15,
+      1,
+      0.22,
+      0.13
+    ],
+    [
+      206,
+      -0.04,
+      0.12,
+      -2,
+      0.02,
+      -0.02
+    ],
+    [
+      216,
+      -0.1,
+      0.25,
+      -4,
+      -0.02,
+      0.08
+    ],
+    [
+      223,
+      -0.04,
+      0.19,
+      -1,
+      0.01,
+      0.04
+    ],
+    [
+      229,
+      0,
+      0.14,
+      0,
+      0.01,
+      0.01
+    ],
+    [
+      240,
+      0,
+      0.14,
+      0,
+      0.01,
+      0.01
+    ]
+  ],
+  "right": [
+    [
+      1,
+      [
+        -1.75,
+        -1.1,
+        -5.8
+      ],
+      [
+        178.26,
+        -27.82,
+        -65.56
+      ],
+      0.0
+    ],
+    [
+      13,
+      [
+        -1.75,
+        -1.28,
+        -5.62
+      ],
+      [
+        182.91,
+        -30.85,
+        -74.54
+      ],
+      0.01
+    ],
+    [
+      21,
+      [
+        -1.85,
+        -1.45,
+        -5.15
+      ],
+      [
+        200.68,
+        -30.45,
+        -99.69
+      ],
+      0.04
+    ],
+    [
+      29,
+      [
+        -1.78,
+        -1.83,
+        -3.72
+      ],
+      [
+        260.19,
+        2.04,
+        -145.61
+      ],
+      0.11
+    ],
+    [
+      35,
+      [
+        -1.273,
+        -1.82,
+        -2.215
+      ],
+      [
+        282,
+        -9,
+        -130
+      ],
+      0.09
+    ],
+    [
+      41,
+      [
+        -1.275,
+        -1.78,
+        -1.795
+      ],
+      [
+        284.0,
+        -7,
+        -128
+      ],
+      0.17
+    ],
+    [
+      47,
+      [
+        -1.335,
+        -1.71,
+        -1.645
+      ],
+      [
+        286.0,
+        -3,
+        -123
+      ],
+      0.22
+    ],
+    [
+      49,
+      [
+        -1.335,
+        -1.73,
+        -1.655
+      ],
+      [
+        286.5,
+        -3,
+        -123
+      ],
+      0.16
+    ],
+    [
+      54,
+      [
+        -1.375,
+        -1.97,
+        -1.925
+      ],
+      [
+        280.0,
+        -3,
+        -126
+      ],
+      0.14
+    ],
+    [
+      62,
+      [
+        -1.265,
+        -1.79,
+        -1.515
+      ],
+      [
+        288.5,
+        -5,
+        -120
+      ],
+      0.14
+    ],
+    [
+      69,
+      [
+        -1.325,
+        -1.88,
+        -1.715
+      ],
+      [
+        284.5,
+        -3,
+        -121
+      ],
+      0.14
+    ],
+    [
+      73,
+      [
+        -1.315,
+        -1.85,
+        -1.645
+      ],
+      [
+        286.0,
+        -4,
+        -122
+      ],
+      0.14
+    ],
+    [
+      84,
+      [
+        -1.365,
+        -1.78,
+        -1.565
+      ],
+      [
+        287.5,
+        -7,
+        -121
+      ],
+      0.15
+    ],
+    [
+      91,
+      [
+        -1.345,
+        -1.83,
+        -1.615
+      ],
+      [
+        285.0,
+        -4,
+        -124
+      ],
+      0.14
+    ],
+    [
+      97,
+      [
+        -1.295,
+        -1.92,
+        -1.555
+      ],
+      [
+        288.5,
+        0,
+        -126
+      ],
+      0.14
+    ],
+    [
+      103,
+      [
+        -1.335,
+        -1.91,
+        -1.625
+      ],
+      [
+        286.5,
+        -3,
+        -125
+      ],
+      0.14
+    ],
+    [
+      110,
+      [
+        -1.295,
+        -1.82,
+        -1.515
+      ],
+      [
+        285.5,
+        -10,
+        -123
+      ],
+      0.17
+    ],
+    [
+      116,
+      [
+        -1.335,
+        -1.82,
+        -1.625
+      ],
+      [
+        284.5,
+        -5,
+        -120
+      ],
+      0.16
+    ],
+    [
+      121,
+      [
+        -1.295,
+        -1.89,
+        -1.485
+      ],
+      [
+        288.5,
+        0,
+        -119
+      ],
+      0.14
+    ],
+    [
+      127,
+      [
+        -1.355,
+        -1.87,
+        -1.625
+      ],
+      [
+        287.0,
+        -2,
+        -122
+      ],
+      0.14
+    ],
+    [
+      137,
+      [
+        -1.295,
+        -1.93,
+        -1.615
+      ],
+      [
+        286.5,
+        -2,
+        -126
+      ],
+      0.14
+    ],
+    [
+      145,
+      [
+        -1.345,
+        -1.79,
+        -1.755
+      ],
+      [
+        284.5,
+        -5,
+        -124
+      ],
+      0.27
+    ],
+    [
+      154,
+      [
+        -1.17,
+        -2.05,
+        -1.75
+      ],
+      [
+        289.1,
+        -11,
+        -131
+      ],
+      0.1
+    ],
+    [
+      165,
+      [
+        -0.87,
+        -2.16,
+        -1.58
+      ],
+      [
+        287.0,
+        -11,
+        -124
+      ],
+      0.1
+    ],
+    [
+      172,
+      [
+        -0.83,
+        -2.15,
+        -1.52
+      ],
+      [
+        286.7,
+        -9,
+        -123
+      ],
+      0.1
+    ],
+    [
+      178,
+      [
+        -0.8,
+        -2.17,
+        -1.52
+      ],
+      [
+        286.7,
+        -9,
+        -123
+      ],
+      0.1
+    ],
+    [
+      181,
+      [
+        -0.77,
+        -2.22,
+        -1.53
+      ],
+      [
+        286.7,
+        -9,
+        -124
+      ],
+      0.1
+    ],
+    [
+      188,
+      [
+        -0.77,
+        -2.3,
+        -1.71
+      ],
+      [
+        285.2,
+        -12,
+        -128
+      ],
+      0.1
+    ],
+    [
+      196,
+      [
+        -0.97,
+        -2.17,
+        -1.92
+      ],
+      [
+        287.3,
+        -15,
+        -129
+      ],
+      0.1
+    ],
+    [
+      204,
+      [
+        -1.13,
+        -1.98,
+        -2.36
+      ],
+      [
+        283,
+        -15,
+        -129
+      ],
+      0.09
+    ],
+    [
+      212,
+      [
+        -1.46,
+        -1.61,
+        -3.03
+      ],
+      [
+        284.82,
+        0.67,
+        -133.78
+      ],
+      0.17
+    ],
+    [
+      222,
+      [
+        -1.73,
+        -1.35,
+        -4.76
+      ],
+      [
+        221.84,
+        -34.43,
+        -106.41
+      ],
+      0.07
+    ],
+    [
+      229,
+      [
+        -1.75,
+        -1.14,
+        -5.67
+      ],
+      [
+        180.29,
+        -30.79,
+        -65.38
+      ],
+      0.02
+    ],
+    [
+      240,
+      [
+        -1.75,
+        -1.14,
+        -5.67
+      ],
+      [
+        180.29,
+        -30.79,
+        -65.38
+      ],
+      0.02
+    ]
+  ],
+  "poles": [
+    [
+      1,
+      [
+        -3.3,
+        0.6,
+        -3.7
+      ]
+    ],
+    [
+      22,
+      [
+        -3.38,
+        0.1,
+        -3.85
+      ]
+    ],
+    [
+      35,
+      [
+        -3.28,
+        -0.38,
+        -4.15
+      ]
+    ],
+    [
+      45,
+      [
+        -3.38,
+        -0.4,
+        -4.15
+      ]
+    ],
+    [
+      79,
+      [
+        -3.35,
+        -0.4,
+        -4.02
+      ]
+    ],
+    [
+      125,
+      [
+        -3.35,
+        -0.45,
+        -4.09
+      ]
+    ],
+    [
+      165,
+      [
+        -3.95,
+        0.12,
+        -3.83
+      ]
+    ],
+    [
+      195,
+      [
+        -3.74,
+        0.12,
+        -3.83
+      ]
+    ],
+    [
+      210,
+      [
+        -3.1,
+        -0.22,
+        -4.2
+      ]
+    ],
+    [
+      229,
+      [
+        -3.16,
+        0.45,
+        -3.72
+      ]
+    ]
+  ],
+  "thumb": [
+    [
+      1,
+      0.0,
+      0.0
+    ],
+    [
+      29,
+      0.0,
+      0.0
+    ],
+    [
+      35,
+      -0.3,
+      0.13
+    ],
+    [
+      41,
+      -0.18,
+      0.08
+    ],
+    [
+      47,
+      0.0,
+      0.0
+    ],
+    [
+      188,
+      0.0,
+      0.0
+    ],
+    [
+      196,
+      -0.15,
+      0.06
+    ],
+    [
+      204,
+      -0.44,
+      0.14
+    ],
+    [
+      212,
+      0.0,
+      0.0
+    ],
+    [
+      240,
+      0.0,
+      0.0
+    ]
+  ],
+  "left_rest": [
+    180.99,
+    31.87,
+    61.73
+  ],
+  "console": {
+    "eyeTrack": [
+      [
+        1,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0.54
+      ],
+      [
+        16,
+        0.64
+      ],
+      [
+        24,
+        0.57
+      ],
+      [
+        36,
+        0.56
+      ],
+      [
+        48,
+        0.6
+      ],
+      [
+        57,
+        0.49
+      ],
+      [
+        63,
+        0.58
+      ],
+      [
+        78,
+        0.53
+      ],
+      [
+        83,
+        0
+      ],
+      [
+        90,
+        0
+      ],
+      [
+        94,
+        0.56
+      ],
+      [
+        116,
+        0.56
+      ],
+      [
+        124,
+        0.5
+      ],
+      [
+        131,
+        0.48
+      ],
+      [
+        135,
+        0
+      ],
+      [
+        144,
+        0
+      ],
+      [
+        148,
+        0.58
+      ],
+      [
+        161,
+        0.46
+      ],
+      [
+        169,
+        0.33
+      ],
+      [
+        174,
+        0.07
+      ],
+      [
+        181,
+        0.07
+      ],
+      [
+        188,
+        0.32
+      ],
+      [
+        192,
+        0
+      ],
+      [
+        240,
+        0
+      ]
+    ],
+    "headTrack": [
+      [
+        1,
+        0
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        17,
+        0.18
+      ],
+      [
+        34,
+        0.2
+      ],
+      [
+        53,
+        0.26
+      ],
+      [
+        76,
+        0.24
+      ],
+      [
+        86,
+        0
+      ],
+      [
+        90,
+        0
+      ],
+      [
+        99,
+        0.24
+      ],
+      [
+        125,
+        0.18
+      ],
+      [
+        138,
+        0
+      ],
+      [
+        144,
+        0
+      ],
+      [
+        153,
+        0.24
+      ],
+      [
+        166,
+        0.14
+      ],
+      [
+        173,
+        0
+      ],
+      [
+        240,
+        0
+      ]
+    ],
+    "catch": [
+      [
+        1,
+        0
+      ],
+      [
+        48,
+        0
+      ],
+      [
+        49,
+        1
+      ],
+      [
+        181,
+        1
+      ],
+      [
+        182,
+        0
+      ],
+      [
+        240,
+        0
+      ]
+    ],
+    "pressure": [
+      [
+        1,
+        0
+      ],
+      [
+        34,
+        0
+      ],
+      [
+        48,
+        0
+      ],
+      [
+        49,
+        0.04
+      ],
+      [
+        55,
+        0.56
+      ],
+      [
+        63,
+        0.14
+      ],
+      [
+        71,
+        0.33
+      ],
+      [
+        80,
+        0.32
+      ],
+      [
+        90,
+        0.17
+      ],
+      [
+        94,
+        0.47
+      ],
+      [
+        97,
+        0.98
+      ],
+      [
+        100,
+        0.96
+      ],
+      [
+        108,
+        0.13
+      ],
+      [
+        115,
+        0.12
+      ],
+      [
+        121,
+        1
+      ],
+      [
+        125,
+        0.96
+      ],
+      [
+        133,
+        0.67
+      ],
+      [
+        139,
+        0.59
+      ],
+      [
+        145,
+        0
+      ],
+      [
+        240,
+        0
+      ]
+    ],
+    "spectrum": [
+      [
+        1,
+        0
+      ],
+      [
+        95,
+        0
+      ],
+      [
+        97,
+        1
+      ],
+      [
+        119,
+        1
+      ],
+      [
+        121,
+        2
+      ],
+      [
+        187,
+        2
+      ],
+      [
+        193,
+        0
+      ],
+      [
+        240,
+        0
+      ]
+    ],
+    "wash": [
+      [
+        1,
+        0
+      ],
+      [
+        9,
+        0.18
+      ],
+      [
+        27,
+        0.34
+      ],
+      [
+        45,
+        0.42
+      ],
+      [
+        49,
+        0.91
+      ],
+      [
+        59,
+        0.66
+      ],
+      [
+        73,
+        0.78
+      ],
+      [
+        87,
+        0.58
+      ],
+      [
+        94,
+        0.59
+      ],
+      [
+        97,
+        1
+      ],
+      [
+        110,
+        0.81
+      ],
+      [
+        119,
+        0.78
+      ],
+      [
+        121,
+        1
+      ],
+      [
+        137,
+        0.79
+      ],
+      [
+        145,
+        0.94
+      ],
+      [
+        164,
+        0.64
+      ],
+      [
+        180,
+        0.68
+      ],
+      [
+        190,
+        0.89
+      ],
+      [
+        194,
+        0
+      ],
+      [
+        240,
+        0
+      ]
+    ],
+    "glow": [
+      [
+        1,
+        0.62
+      ],
+      [
+        18,
+        0.95
+      ],
+      [
+        42,
+        0.94
+      ],
+      [
+        49,
+        1.26
+      ],
+      [
+        55,
+        0.82
+      ],
+      [
+        73,
+        1.15
+      ],
+      [
+        81,
+        0.87
+      ],
+      [
+        92,
+        0.78
+      ],
+      [
+        97,
+        1.46
+      ],
+      [
+        104,
+        0.85
+      ],
+      [
+        116,
+        0.81
+      ],
+      [
+        121,
+        1.58
+      ],
+      [
+        133,
+        0.91
+      ],
+      [
+        145,
+        1.16
+      ],
+      [
+        157,
+        0.97
+      ],
+      [
+        169,
+        0.65
+      ],
+      [
+        181,
+        0.8
+      ],
+      [
+        190,
+        1.63
+      ],
+      [
+        194,
+        1.7
+      ],
+      [
+        195,
+        0
+      ],
+      [
+        240,
+        0
+      ]
+    ],
+    "pulse": [
+      [
+        1,
+        0
+      ],
+      [
+        12,
+        0.32
+      ],
+      [
+        24,
+        0
+      ],
+      [
+        46,
+        0
+      ],
+      [
+        49,
+        0.86
+      ],
+      [
+        56,
+        0
+      ],
+      [
+        69,
+        0
+      ],
+      [
+        73,
+        0.42
+      ],
+      [
+        79,
+        0
+      ],
+      [
+        94,
+        0
+      ],
+      [
+        97,
+        1
+      ],
+      [
+        104,
+        0
+      ],
+      [
+        118,
+        0
+      ],
+      [
+        121,
+        1
+      ],
+      [
+        129,
+        0
+      ],
+      [
+        142,
+        0
+      ],
+      [
+        145,
+        0.55
+      ],
+      [
+        153,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        183,
+        0.43
+      ],
+      [
+        190,
+        0
+      ],
+      [
+        240,
+        0
+      ]
+    ],
+    "flare": [
+      [
+        1,
+        0
+      ],
+      [
+        189,
+        0
+      ],
+      [
+        192,
+        0.64
+      ],
+      [
+        193,
+        1
+      ],
+      [
+        194,
+        0.91
+      ],
+      [
+        196,
+        0.45
+      ],
+      [
+        200,
+        0
+      ],
+      [
+        240,
+        0
+      ]
+    ]
+  },
+  "flight": [
+    [
+      1,
+      [
+        -2.16,
+        -1.52,
+        0.67
+      ]
+    ],
+    [
+      8,
+      [
+        -1.29,
+        -1.57,
+        0.64
+      ]
+    ],
+    [
+      17,
+      [
+        -0.63,
+        -1.62,
+        0.91
+      ]
+    ],
+    [
+      27,
+      [
+        -1.27,
+        -1.62,
+        0.42
+      ]
+    ],
+    [
+      35,
+      [
+        -1.16,
+        -1.78,
+        0.51
+      ]
+    ],
+    [
+      36,
+      [
+        -1.1368926763534546,
+        -1.7971956729888916,
+        0.5013971924781799
+      ]
+    ],
+    [
+      37,
+      [
+        -1.1137853860855103,
+        -1.8143913745880127,
+        0.4771822392940521
+      ]
+    ],
+    [
+      38,
+      [
+        -1.090678095817566,
+        -1.8315870761871338,
+        0.4373549818992615
+      ]
+    ],
+    [
+      39,
+      [
+        -1.0675708055496216,
+        -1.8487827777862549,
+        0.38191550970077515
+      ]
+    ],
+    [
+      40,
+      [
+        -1.0444635152816772,
+        -1.865978479385376,
+        0.31086376309394836
+      ]
+    ],
+    [
+      41,
+      [
+        -1.0213561058044434,
+        -1.8831743001937866,
+        0.22419971227645874
+      ]
+    ],
+    [
+      42,
+      [
+        -0.9982489347457886,
+        -1.9003700017929077,
+        0.12192357331514359
+      ]
+    ],
+    [
+      43,
+      [
+        -0.9751416444778442,
+        -1.9175657033920288,
+        0.004035062622278929
+      ]
+    ],
+    [
+      44,
+      [
+        -0.9520343542098999,
+        -1.93476140499115,
+        -0.12946557998657227
+      ]
+    ],
+    [
+      45,
+      [
+        -0.9289270043373108,
+        -1.951957106590271,
+        -0.27857857942581177
+      ]
+    ],
+    [
+      46,
+      [
+        -0.9058197736740112,
+        -1.9691529273986816,
+        -0.44330376386642456
+      ]
+    ],
+    [
+      47,
+      [
+        -0.8827124238014221,
+        -1.9863486289978027,
+        -0.6236412525177002
+      ]
+    ],
+    [
+      48,
+      [
+        -0.8596051931381226,
+        -2.003544330596924,
+        -0.8195908665657043
+      ]
+    ],
+    [
+      49,
+      [
+        -0.8364978432655334,
+        -2.020740032196045,
+        -1.0311528444290161
+      ]
+    ],
+    [
+      181,
+      [
+        -0.24190589785575867,
+        -2.4639601707458496,
+        -0.9104921221733093
+      ]
+    ],
+    [
+      182,
+      [
+        -0.22950822114944458,
+        -2.6390321254730225,
+        -0.8018474578857422
+      ]
+    ],
+    [
+      183,
+      [
+        -0.21569941937923431,
+        -2.834031105041504,
+        -0.6941609382629395
+      ]
+    ],
+    [
+      184,
+      [
+        -0.20047952234745026,
+        -3.048956871032715,
+        -0.587432861328125
+      ]
+    ],
+    [
+      185,
+      [
+        -0.18384848535060883,
+        -3.2838096618652344,
+        -0.4816628396511078
+      ]
+    ],
+    [
+      186,
+      [
+        -0.1658063381910324,
+        -3.5385892391204834,
+        -0.37685123085975647
+      ]
+    ],
+    [
+      187,
+      [
+        -0.14635306596755981,
+        -3.813295841217041,
+        -0.27299776673316956
+      ]
+    ],
+    [
+      188,
+      [
+        -0.12548868358135223,
+        -4.107929229736328,
+        -0.17010250687599182
+      ]
+    ],
+    [
+      189,
+      [
+        -0.10321318358182907,
+        -4.422489643096924,
+        -0.06816553324460983
+      ]
+    ],
+    [
+      190,
+      [
+        -0.07952656596899033,
+        -4.756977081298828,
+        0.03281320631504059
+      ]
+    ],
+    [
+      191,
+      [
+        -0.0544288344681263,
+        -5.111391067504883,
+        0.13283370435237885
+      ]
+    ],
+    [
+      192,
+      [
+        -0.027919966727495193,
+        -5.485732078552246,
+        0.2318960279226303
+      ]
+    ],
+    [
+      193,
+      [
+        0.0,
+        -5.880000114440918,
+        0.33000001311302185
+      ]
+    ],
+    [
+      194,
+      [
+        0.02933109737932682,
+        -6.294195175170898,
+        0.4271458089351654
+      ]
+    ],
+    [
+      195,
+      [
+        0,
+        -6.75,
+        0.5
+      ]
+    ],
+    [
+      240,
+      [
+        0,
+        -6.75,
+        0.5
+      ]
+    ]
+  ],
+  "socket": [
+    0.005,
+    -0.435,
+    0.73
+  ],
+  "radius": 0.314
+}

@@ -14,6 +14,7 @@ In Blender 4.5 LTS, open a file from [examples](../examples), move your pointer 
 | [ScreenReach.blend](../examples/ScreenReach.blend) | The hand closes on a pop at frame 169 and holds for half a second. |
 | [CameraGrab.blend](../examples/CameraGrab.blend) | Level the camera at frame 121, then inspect the one-handed tap at 205. |
 | [CameraEdge.blend](../examples/CameraEdge.blend) | Compare its thumb placement with CameraGrab at frame 121. |
+| [CatchLight.blend](../examples/CatchLight.blend) | Watch the wrist dip on the catch at 49. Compare the red squeeze at 121 with the open palm at 145. A bright flash fills the frame at eight seconds. |
 
 Use **File → Save As** to keep an edited copy of an example.
 
@@ -21,7 +22,7 @@ Use **File → Save As** to keep an edited copy of an example.
 
 For the launcher, install Blender 4.5 LTS and Python 3. The launcher uses the Python standard library. Blender runs the animation scripts with its own Python. No extra Python packages, add-on installation or account are needed.
 
-1. Extract the whole download to a folder where you can save files. Keep `run.py`, the four master files and the `examples/`, `source/`, `tools/` and `shots/` folders together.
+1. Extract the whole download to a folder where you can save files. Keep `run.py`, the five master files and the `examples/`, `source/`, `tools/` and `shots/` folders together.
 2. Open Terminal on macOS or Linux, or PowerShell on Windows. Type `cd ` followed by the quoted path to the folder containing `run.py`. For example, `cd "Downloads/facestudio-blender-main"` works from your home folder if the extracted folder has that name.
 3. Run the command for your system.
 
@@ -44,23 +45,27 @@ The launcher prefers the dance master and falls back to the hands master if the 
 
 The panel loads for this Blender session. Reopening a saved file directly gives you the rig and the editable animation. Run the launcher again for a fresh panel session. Use **Dope Sheet → Action Editor** to revisit earlier takes in the same session file.
 
-## Open the Reach and Camera Grab sidebars
+## Open the Reach, Camera Grab and Catch Light sidebars
 
-Use the following commands in the extracted project folder. Each opens a fresh copy of the animated example. Press **N** in the 3D View to see the sidebar. The grip and camera controls also work through Blender's built-in properties if you open the example directly.
+Use the following commands in the extracted project folder. Each opens a fresh copy of the animated example. Press **N** in the 3D View to see the sidebar. The grip, camera and light controls also work through Blender's built-in properties if you open the example directly.
 
 | Example | macOS or Linux | Windows PowerShell | Sidebar |
 | --- | --- | --- | --- |
 | [Lesson 04](screen-reach.md) | `python3 run.py reach` | `py -3 run.py reach` | **Reach** |
 | [Lesson 05](camera-grab.md) | `python3 run.py camera` | `py -3 run.py camera` | **Camera Grab** |
+| [Lesson 06](catch-light.md) | `python3 run.py light` | `py -3 run.py light` | **Catch Light** |
 
 Add a fresh name to rebuild an animated take in the background. The commands below write an editable scene and JSON record in `output/`. With `--preview` Blender also renders a movie with music. On Windows replace `python3` with `py -3`.
 
 ```sh
 python3 run.py reach MyReach
 python3 run.py camera MyCamera --preview
+python3 run.py light MyLight --preview
 ```
 
-These two commands use their own arm and camera choreography. The [reach](../shots/screen-reach.json) and [camera](../shots/camera-grab.json) JSON files record the poses for inspection. To change the timing, edit a copy of a Blender example or change the [choreography scripts](source.md#rebuild-the-reach-and-camera-scenes) and build another named take.
+The [reach](../shots/screen-reach.json), [camera](../shots/camera-grab.json) and [light](../shots/catch-light.json) JSON files record the poses for inspection. To change the timing, edit a copy of a Blender example or change the scripts for [Reach and Camera Grab](source.md#rebuild-the-reach-and-camera-scenes) or [Catch Light](source.md#rebuild-the-light-scene) and build another named take.
+
+The light builder checks the hand before saving the take. For a manual edit, use **Catch Light → Check Hands** in the sidebar. [Lesson 06](catch-light.md#check-the-hand) explains how to inspect a flagged frame and rerun the check on a saved file.
 
 ## Make a take from the terminal
 
@@ -124,7 +129,8 @@ Run `python3 run.py trio MyTrio` to bake three portraits and the original music 
 ## If something goes wrong
 
 - **Missing master or tools.** Extract the full project. Check that your chosen example and its matching master are present. A tiny Git LFS pointer only contains a reference to the file. The dance shot and its nine extra pose controls require `FaceStudio-Dance.blend`.
-- **No music.** For the trio, return to scene 00. The portrait scenes are silent. For the dance, use `examples/FaceDance.blend` or a take from `shots/face-dance.json`. For Reach and Camera Grab, use the animated files in `examples/`. The neutral masters are silent. Check the sound strip in the Video Sequencer. See [rebuilding the beat](source.md#rebuild-the-music).
+- **No music.** For the trio, return to scene 00. The portrait scenes are silent. For the dance, use `examples/FaceDance.blend` or a take from `shots/face-dance.json`. For Reach, Camera Grab and Catch Light, use the animated files in `examples/`. The neutral masters are silent. Check the sound strip in the Video Sequencer. See [rebuilding the beat](source.md#rebuild-the-music).
+- **No light.** For the full glow and colored reflections, render frame **97** in `examples/CatchLight.blend` with **F12**. If starting from `FaceStudio-Light.blend`, select **Light Console** in Object Mode and set **glow** to **1** in **Object Properties → Custom Properties**.
 - **No panel.** Launch with `run.py` and check the 3D View sidebar in the new session. The terminal displays script errors.
 - **Unsupported action.** Try “Blink, smile” or use a shot file. The panel validates a new prompt before replacing the current action.
 - **Take name taken.** Pick a fresh name. A previous run may already have saved the Blender file even if rendering was interrupted.

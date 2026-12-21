@@ -1,4 +1,4 @@
-"""Bake a new Lesson 04 or 05 performance, keeping the bundled sample intact."""
+"""Bake a new Lesson 04, 05 or 06 performance, keeping the bundled sample intact."""
 import argparse
 import json
 from pathlib import Path
@@ -15,11 +15,12 @@ from take import preview
 
 def pack_score(scene, title, filename, write_score):
     """Build the original score in scratch space and include it in the scene."""
-    with tempfile.TemporaryDirectory() as tmp:
+    # Keep machine-specific temporary folders out of the saved sequencer data.
+    with tempfile.TemporaryDirectory(dir=ROOT / "output") as tmp:
         wav = Path(tmp) / filename
         write_score(wav)
         editor = scene.sequence_editor_create()
-        sound = editor.strips.new_sound(title + "  /  120 BPM", str(wav), 1, 1)
+        sound = editor.strips.new_sound(title + "  /  120 BPM", bpy.path.relpath(str(wav)), 1, 1)
         bpy.ops.file.pack_all()
         if not sound.sound.packed_file or sound.frame_final_duration != scene.frame_end:
             raise RuntimeError("Check the packed score length.")
@@ -30,7 +31,7 @@ def pack_score(scene, title, filename, write_score):
 
 def main(argv):
     parser = argparse.ArgumentParser()
-    parser.add_argument("lesson", choices=("reach", "camera"))
+    parser.add_argument("lesson", choices=("reach", "camera", "light"))
     parser.add_argument("name")
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args(argv)
@@ -50,15 +51,24 @@ def main(argv):
         from reach_music import write as write_score
         master = "FaceStudio-Reach.blend"
         title, filename = "Screen Reach", "ScreenReach-120.wav"
-    else:
+    elif args.lesson == "camera":
         from camera_grab import animate
         from camera_grab_music import write_score
         master = "FaceStudio-Camera.blend"
         title, filename = "Camera Grab", "CameraGrab-120.wav"
+    else:
+        from catch_light import animate
+        from light_music import write_score
+        master = "FaceStudio-Light.blend"
+        title, filename = "Catch the Light", "CatchLight-120.wav"
 
     bpy.ops.wm.open_mainfile(filepath=str(ROOT / master), use_scripts=False)
     scene = bpy.context.scene
     shot = animate(scene, scene.objects["FaceRig"], args.name)
+    if args.lesson == "light":
+        from hand_check import check
+        # Reject an invalid pose before writing any new take, JSON or preview.
+        print("Hand check", check(scene), flush=True)
     directions = json.dumps(shot, ensure_ascii=False, indent=2) + "\n"
     bpy.data.texts["Direction.json"].from_string(directions)
     pack_score(scene, title, filename, write_score)
