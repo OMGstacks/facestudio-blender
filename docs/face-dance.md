@@ -55,3 +55,5 @@ python3 run.py take MyRemix --shot shots/my-dance.json --preview
 ```
 
 On Windows use `py -3` instead of `python3`. The command creates an editable take and a video with music in `output/`. Omit `--preview` to skip the video render. See [how to rebuild the music](source.md#rebuild-the-music) or return to [Lesson 01](cheek-pull.md).
+
+Next up · [Lesson 03 · Pass a laugh across three faces](three-faces.md)

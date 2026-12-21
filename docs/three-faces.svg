@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="768" height="480" viewBox="0 0 880 550" role="img" aria-labelledby="title description">
+  <title id="title">The laugh travels twice as fast</title>
+  <desc id="description">At 24 frames per second and 120 beats per minute, each beat is 12 frames. The left, center and right heads tilt on frames 97, 109 and 121, one beat apart. Their laughs start on frames 145, 151 and 157, half a beat apart. Each row starts its own clock at the left face.</desc>
+  <defs>
+    <g id="head">
+      <ellipse cx="-33" cy="2" rx="7" ry="11"/>
+      <ellipse cx="33" cy="2" rx="7" ry="11"/>
+      <path d="M0-42C25-42 36-27 35-4C34 19 20 42 0 42S-34 19-35-4C-36-27-25-42 0-42Z"/>
+    </g>
+    <g id="tilt" transform="rotate(-22)">
+      <use xlink:href="#head"/>
+      <g fill="none" stroke="#101e30" stroke-width="4" stroke-linecap="round">
+        <path d="M-23-12Q-18-15-11-12M5-17Q13-24 21-19"/>
+        <path d="M-19-3v4M9-3v4" stroke-width="6"/>
+        <path d="M-13 15Q0 23 13 10"/>
+      </g>
+    </g>
+    <g id="laugh">
+      <use xlink:href="#head"/>
+      <path d="M-23-3Q-16-14-9-3M9-3Q16-14 23-3" stroke="#101e30" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M-20 7Q0 12 20 7C17 36-17 36-20 7Z" fill="#101e30"/>
+      <path d="M-15 10Q0 13 15 10L13 14Q0 17-13 14Z" fill="#fff"/>
+    </g>
+  </defs>
+  <rect width="880" height="550" rx="16" fill="#101e30"/>
+  <g font-family="Arial, sans-serif" fill="#edf5f7">
+    <text x="32" y="54" font-size="36" font-weight="bold">The laugh travels twice as fast</text>
+    <text x="846" y="52" text-anchor="end" font-size="23" fill="#bad1e5">120 BPM / 24 fps</text>
+    <g stroke-width="2" stroke="#385067" fill="none">
+      <path d="M32 82H848M32 283H848M32 484H848"/>
+      <path d="M280 271V298M540 271V298M800 271V484M280 472V484M540 472V484" stroke-dasharray="5 6"/>
+      <path d="M410 170V200M670 170V200M670 371V401"/>
+      <path d="M540 386H800" stroke-dasharray="5 6"/>
+      <path d="M280 185H800M280 386H540" stroke="#9fbacc" stroke-width="4"/>
+    </g>
+    <g font-size="33" font-weight="bold">
+      <text x="32" y="153">Head tilt</text>
+      <text x="32" y="354">Laugh</text>
+    </g>
+    <g font-size="25" fill="#bad1e5">
+      <text x="32" y="194">12 frames apart</text>
+      <text x="32" y="228">One beat</text>
+      <text x="32" y="395">6 frames apart</text>
+      <text x="32" y="429">Half a beat</text>
+      <text x="32" y="526">Elapsed time</text>
+      <g text-anchor="middle">
+        <text x="280" y="526">Start</text>
+        <text x="540" y="526">+1 beat</text>
+        <text x="800" y="526">+2 beats</text>
+      </g>
+    </g>
+    <g font-weight="bold" font-size="24" text-anchor="middle">
+      <g fill="#6de3ef">
+        <text x="280" y="123">Left</text><text x="280" y="324">Left</text>
+        <use xlink:href="#tilt" x="280" y="185"/>
+        <use xlink:href="#laugh" x="280" y="386"/>
+      </g>
+      <g fill="#d1adff">
+        <text x="540" y="123">Center</text><text x="410" y="324">Center</text>
+        <use xlink:href="#tilt" x="540" y="185"/>
+        <use xlink:href="#laugh" x="410" y="386"/>
+      </g>
+      <g fill="#ffcb79">
+        <text x="800" y="123">Right</text><text x="540" y="324">Right</text>
+        <use xlink:href="#tilt" x="800" y="185"/>
+        <use xlink:href="#laugh" x="540" y="386"/>
+      </g>
+      <g font-size="29">
+        <text x="280" y="264">F97</text><text x="540" y="264">F109</text><text x="800" y="264">F121</text>
+        <text x="280" y="465">F145</text><text x="410" y="465">F151</text><text x="540" y="465">F157</text>
+      </g>
+    </g>
+  </g>
+</svg>

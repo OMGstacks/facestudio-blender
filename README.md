@@ -2,7 +2,15 @@
 
 Make a face blink, pull its cheeks past its ears or dance to a beat. FaceStudio is a **Blender 4.5 LTS** rig with two articulated hands, editable keyframes and a small local prompt panel. You can play the sample scenes without installing any add-ons or signing up for a service.
 
-[**Download the project ZIP**](https://github.com/OMGstacks/facestudio-blender/archive/refs/heads/main.zip) · [Setup](docs/running.md) · [01 · Cheek pull](docs/cheek-pull.md) · [02 · Face dance](docs/face-dance.md)
+[**Download the project ZIP**](https://github.com/OMGstacks/facestudio-blender/archive/refs/heads/main.zip) · [Setup](docs/running.md) · [01 · Cheek pull](docs/cheek-pull.md) · [02 · Face dance](docs/face-dance.md) · [03 · Three faces](docs/three-faces.md)
+
+## Lesson 03 · Can you pass a laugh across the screen?
+
+Open [ThreeFaces.blend](examples/ThreeFaces.blend) in Blender 4.5 LTS. In scene **00**, press **F12** at frame **148**. One face has cracked up. The other two are still watching. At **154** the center face joins in.
+
+![Three head tilts spaced 12 frames apart and three laughs spaced 6 frames apart.](docs/three-faces.svg)
+
+[Try the six-frame delay](docs/three-faces.md). Change where the middle face looks, then make all three laugh at once. The three rigs and original 120 BPM score are packed into one eight-second example.
 
 ## Lesson 02 · Can you make one cheek hit a beat late?
 
@@ -24,6 +32,7 @@ At 120 BPM and 24 fps, **one beat is 12 frames**. [Delay the right cheek from fr
 | [CheekTest](examples/CheekTest.blend) | Contact between a fingertip and the cheek | 20, 25 and 37 |
 | [CheekExtreme](examples/CheekExtreme.blend) | A double tug, quick release and strong squeeze | 35, 41, 46, 54 and 85 |
 | [FaceDance](examples/FaceDance.blend) | Cheek hollows, tongue flutter, eye rolls, shoulders and beat lighting | 49, 73, 109, 133 and 145 |
+| [ThreeFaces](examples/ThreeFaces.blend) | Independent performances, reaction timing and split-screen composition | 97, 109, 121, 148, 154 and 160 |
 
 ## Direct a take
 
@@ -39,6 +48,7 @@ The panel understands a [small set of phrases](docs/running.md). For precise tim
 python3 run.py take Wink --prompt "Blink, smirk, wink left on beat 4" --bpm 100
 python3 run.py take DoubleTug --shot shots/cheek-extreme.json --preview
 python3 run.py take MyDance --shot shots/face-dance.json --preview
+python3 run.py trio Together --together
 ```
 
 ## What drives the movement?
@@ -49,7 +59,7 @@ The [cheek lesson](docs/cheek-pull.md) explains the sliders, contact order and o
 
 ## Source and credits
 
-The FaceStudio code, including the [original music generator](tools/beat120.py), and tutorial text are available under the [MIT license](LICENSE). The original underlying assets retain their own terms.
+The FaceStudio code, including the [dance](tools/beat120.py) and [trio](tools/three_beat.py) music generators, and tutorial text are available under the [MIT license](LICENSE). The original underlying assets retain their own terms.
 
 - The generic head and expression targets come from [USC ICT-FaceKit](https://github.com/USC-ICT/ICT-FaceKit/tree/da5f95a607f5e6b37755b38d3385d7f2853732e5). See the [USC MIT license](ICT-LICENSE.txt) and [contributor credits](source/ICT-CREDITS.md).
 - The hands use [MakeHuman](https://github.com/makehumancommunity/makehuman) mesh, skeleton and weighting data released under CC0. See [sources and rebuild steps](docs/source.md).

@@ -24,6 +24,10 @@ python3 run.py take FaceDanceNew --shot shots/face-dance.json --preview
 
 After changing [the synth](../tools/beat120.py), run `python3 tools/beat120.py` to replace the local WAV. Then build a take with a fresh name. Earlier Blender files retain their packed audio. On Windows, use `py -3` in place of `python3`. The synth produces 384,000 stereo sample frames at 48 kHz and 16 bits. Its four bars use original synthesized sounds. The synthesizer code and tutorials share the [MIT license](../LICENSE).
 
+## Rebuild the three-face scene
+
+Run `python3 run.py trio MyTrio` from the extracted folder. [The builder](../tools/trio.py) starts from the public dance master three times and appends the scenes into one edit. It uses Blender’s NumPy to create the [four-bar instrumental](../tools/three_beat.py) in a temporary directory. The finished file packs the sound and includes each performance as a text block. Start from [the pose generator](../tools/trio_moves.py) to change the timing. The [trio test](../tools/test_trio.py) compares the default keys with the three JSON files and verifies the synchronized variation.
+
 ## Run the checks
 
 ```sh
@@ -31,6 +35,7 @@ python3 -B tools/test_prompt.py
 blender -b FaceStudio-Hands.blend --python-exit-code 1 -P tools/panel.py -P tools/test_hands.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_elastic.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_dance.py
+blender -b --factory-startup --python-exit-code 1 -P tools/test_trio.py
 blender -b examples/SecondLook.blend --python-exit-code 1 -P tools/verify.py
 ```
 

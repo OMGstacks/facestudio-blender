@@ -2,7 +2,7 @@
 
 ## Play a finished example
 
-In Blender 4.5 LTS, open a file from [examples](../examples), move your pointer over the 3D View and press **Space**. If you changed Blender's spacebar shortcut, use the timeline's play button. You can inspect these keyframes without the launcher.
+In Blender 4.5 LTS, open a file from [examples](../examples), move your pointer over the 3D View or Sequencer and press **Space**. If you changed Blender's spacebar shortcut, use the timeline's play button. You can inspect these keyframes without the launcher.
 
 | File | What to watch |
 | --- | --- |
@@ -10,6 +10,7 @@ In Blender 4.5 LTS, open a file from [examples](../examples), move your pointer 
 | [CheekTest.blend](../examples/CheekTest.blend) | Fingers pinch and release the cheeks before both palms press inward |
 | [CheekExtreme.blend](../examples/CheekExtreme.blend) | A larger double tug, spring back and squeeze |
 | [FaceDance.blend](../examples/FaceDance.blend) | An eight-second performance with 16 beat markers, colored lights and the packed 120 BPM instrumental |
+| [ThreeFaces.blend](../examples/ThreeFaces.blend) | Three independent faces on one beat. Open scene 00 and render frame 148. |
 
 Use **File → Save As** to keep an edited copy of an example.
 
@@ -95,10 +96,14 @@ export BLENDER="/usr/bin/blender"
 python3 run.py
 ```
 
+## Build the trio
+
+Run `python3 run.py trio MyTrio` to bake three portraits and the original music into `output/MyTrio.blend`. Add `--together` to synchronize the laughter. The examples and masters are preserved. See [the six-frame timing exercise](three-faces.md).
+
 ## If something goes wrong
 
 - **Missing master or tools.** Extract the full project and check both master files. A tiny Git LFS pointer only contains a reference to the file. The dance shot and its nine extra pose controls require `FaceStudio-Dance.blend`.
-- **No music.** Check that you opened `examples/FaceDance.blend` or made a take from `shots/face-dance.json`. Check the sound strip in the Video Sequencer. See [rebuilding the beat](source.md#rebuild-the-music).
+- **No music.** For the trio, return to scene 00. The portrait scenes are silent. For the dance, use `examples/FaceDance.blend` or a take from `shots/face-dance.json`. Check the sound strip in the Video Sequencer. See [rebuilding the beat](source.md#rebuild-the-music).
 - **No panel.** Launch with `run.py` and check the 3D View sidebar in the new session. The terminal displays script errors.
 - **Unsupported action.** Try “Blink, smile” or use a shot file. The panel validates a new prompt before replacing the current action.
 - **Take name taken.** Pick a fresh name. A previous run may already have saved the Blender file even if rendering was interrupted.

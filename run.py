@@ -53,6 +53,8 @@ def take_args(args, output):
             raise ValueError(f"{target.name} already exists in output. Choose a new take name.")
 
     params = [args.name]
+    if args.command == "trio":
+        return params + (["--together"] if args.together else [])
     if args.shot is not None:
         if args.bpm is not None:
             raise ValueError("Use --bpm with --prompt. A shot file already sets its timing.")
@@ -83,6 +85,9 @@ def main(argv=None):
     source.add_argument("--prompt", help="Quoted action sequence, e.g. 'Blink, smile'")
     take.add_argument("--bpm", type=float, help="Tempo for a prompt (default 100)")
     take.add_argument("--preview", action="store_true", help="Render an MP4, including music for the Face Dance shot")
+    trio = sub.add_parser("trio", help="Build three independent scenes on one beat.", allow_abbrev=False)
+    trio.add_argument("name", help="New filename stem, e.g. MyTrio")
+    trio.add_argument("--together", action="store_true", help="Start all three laughs on frame 145.")
     args = parser.parse_args(argv)
 
     master = ROOT / "FaceStudio-Dance.blend"
@@ -91,10 +96,13 @@ def main(argv=None):
     tools = ROOT / "tools"
     output = ROOT / "output"
     try:
-        params = take_args(args, output) if args.command == "take" else None
+        params = take_args(args, output) if args.command in ("take", "trio") else None
         required_files = [master, tools / "take.py", tools / "prompt.py", tools / "channels.py"]
         if params is None:
             required_files.append(tools / "panel.py")
+        elif args.command == "trio":
+            required_files.extend([ROOT / "FaceStudio-Dance.blend", tools / "trio.py",
+                                   tools / "trio_moves.py", tools / "three_beat.py", tools / "dance_lights.py"])
         for required in required_files:
             if not required.is_file():
                 raise ValueError(f"Missing {required.name}. Extract the complete project before running.")
@@ -112,7 +120,7 @@ def main(argv=None):
             command = [blender, str(copy), "--python-exit-code", "1", "--python", str(tools / "panel.py")]
         else:
             command = [blender, "--background", "--factory-startup", "--python-exit-code", "1",
-                       "--python", str(tools / "take.py"), "--", *params]
+                       "--python", str(tools / ("trio.py" if args.command == "trio" else "take.py")), "--", *params]
         result = subprocess.run(command, cwd=ROOT)
         if result.returncode == 0 and params is not None:
             print(f"Take saved to {output / (args.name + '.blend')}")
