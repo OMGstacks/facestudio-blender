@@ -1,0 +1,10 @@
+FACE STUDIO     /     ICT FACE MODEL LIGHT
+Open in Pose Mode. Cyan controls are the character's left. Orange is right.
+Select the upper ring and rotate R Z to turn, R X to nod, R Y to tilt.
+Use G on the diamond between the eyes for shared gaze. Pull a lid down to blink.
+Move a brow or corner up, the chin down, or cheeks out. Use G Y on Lips to pucker.
+The small forehead hexagon, Face, contains extra sliders under Bone > Custom Properties.
+Alt G and Alt R reset selected transforms. Reset Face custom sliders separately.
+In a take, use Space to play. All performance keys belong to the FaceRig action.
+Render for final eyes, lighting and materials. Controls never appear in the render.
+To direct a new take, start run.py. See the project README.md for directions.

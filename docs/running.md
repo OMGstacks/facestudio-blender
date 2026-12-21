@@ -1,0 +1,95 @@
+# Run FaceStudio
+
+## Play a finished example
+
+In Blender 4.5 LTS, open a file from [examples](../examples), move your pointer over the 3D View and press **Space**. If you changed Blender's spacebar shortcut, use the timeline's play button. You can inspect these keyframes without the launcher.
+
+| File | What to watch |
+| --- | --- |
+| [SecondLook.blend](../examples/SecondLook.blend) | Eyes lead the head turn, then a raised brow and a wink |
+| [CheekTest.blend](../examples/CheekTest.blend) | Fingers pinch and release the cheeks before both palms press inward |
+| [CheekExtreme.blend](../examples/CheekExtreme.blend) | A larger double tug, spring back and squeeze |
+
+Use **File → Save As** to keep an edited copy of an example.
+
+## Make your first take
+
+For the launcher, install Blender 4.5 LTS and Python 3. The launcher uses the Python standard library. Blender runs the animation scripts with its own Python. No extra Python packages, add-on installation or account are needed.
+
+1. Extract the whole download to a folder where you can save files. Keep `run.py`, `FaceStudio-Hands.blend`, `tools/` and `shots/` together.
+2. Open Terminal on macOS or Linux, or PowerShell on Windows. Type `cd ` followed by the quoted path to the folder containing `run.py`. For example, `cd "Downloads/facestudio-blender-main"` works from your home folder if the extracted folder has that name.
+3. Run the command for your system.
+
+   | System | Open a working copy | Check Python |
+   | --- | --- | --- |
+   | macOS or Linux | `python3 run.py` | `python3 --version` |
+   | Windows PowerShell | `py -3 run.py` | `py -3 --version` |
+
+   If your Python 3 command is `python`, use `python run.py`. Leave the terminal open while Blender is running. Each launch copies the master to a unique `output/Session-…/Session.blend`. The terminal prints the exact path.
+
+4. In the 3D View, press **N** if the sidebar is hidden. Choose **FaceStudio** and try this sequence.
+
+   > Pull both cheeks outward, squish my face, release, smile
+
+5. Click **Create take**, then press **Space** to play. Save the working copy with **Ctrl S** on Windows or Linux, or **Cmd S** on macOS.
+
+The panel accepts short actions separated by commas or “then”. Try “Glance right, blink, raise left eyebrow, smirk, wink on beat 6”. Left and right are the character's own sides. Set **BPM** for beat timing. Beat 1 starts at frame 1.
+
+The panel loads for this Blender session. Reopening a saved file directly gives you the rig and the editable animation. Run the launcher again for a fresh panel session. Use **Dope Sheet → Action Editor** to revisit earlier takes in the same session file.
+
+## Make a take from the terminal
+
+The `take` command runs Blender in the background. Choose a new name each time. Start with a letter or digit and use letters, digits, underscores or hyphens. Quote prompts and paths containing spaces.
+
+**macOS or Linux**
+
+```sh
+python3 run.py take FirstPull --prompt "Pull both cheeks outward, hold for 1 second, release, grin"
+python3 run.py take TimedWink --prompt "Blink, smirk, wink on beat 6" --bpm 100
+python3 run.py take BigStretch --shot shots/cheek-extreme.json --preview
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3 run.py take FirstPull --prompt "Pull both cheeks outward, hold for 1 second, release, grin"
+py -3 run.py take TimedWink --prompt "Blink, smirk, wink on beat 6" --bpm 100
+py -3 run.py take BigStretch --shot "shots\cheek-extreme.json" --preview
+```
+
+Look in `output/` for the editable `.blend` and a copy of the take's `.json` directions. Adding `--preview` also renders a silent MP4. Rendering takes longer than creating keyframes. To save time, try your first pass without `--preview`.
+
+Use either `--prompt` or `--shot`. The phrase parser works best with short, literal actions. For overlapping gestures or separate left and right timing, edit a copy of [cheek-test.json](../shots/cheek-test.json), [cheek-extreme.json](../shots/cheek-extreme.json) or [second-look.json](../shots/second-look.json). Shot timing is in seconds. The elastic shot includes `"cheek_style": "elastic"` for the stronger stretch and wider framing. Relative shot paths start in your terminal's current folder. Outputs always go under the project folder.
+
+## Point the launcher to Blender
+
+The launcher checks the usual macOS application folders or Windows Blender 4.5 installation, then looks for `blender` on your command path. If Blender is elsewhere, set `BLENDER` to your actual executable in the same terminal. This setting takes priority and lasts for that terminal session.
+
+**macOS**
+
+```sh
+export BLENDER="/Applications/Blender.app/Contents/MacOS/Blender"
+python3 run.py
+```
+
+**Windows PowerShell**
+
+```powershell
+$env:BLENDER = "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
+py -3 run.py
+```
+
+**Linux**
+
+```sh
+export BLENDER="/usr/bin/blender"
+python3 run.py
+```
+
+## If something goes wrong
+
+- **Missing master or tools.** Extract the full project and check that `FaceStudio-Hands.blend` is a Blender file. A tiny Git LFS pointer only contains a reference to the file.
+- **No panel.** Launch with `run.py` and check the 3D View sidebar in the new session. The terminal displays script errors.
+- **Unsupported action.** Try “Blink, smile” or use a shot file. The panel validates a new prompt before replacing the current action.
+- **Take name taken.** Pick a fresh name. A previous run may already have saved the Blender file even if rendering was interrupted.
+- **More options.** Run `python3 run.py take --help` or `py -3 run.py take --help`.

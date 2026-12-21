@@ -1,0 +1,5 @@
+*.blend binary
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+source/MakeHuman/* -text -whitespace

@@ -1,0 +1,384 @@
+{
+  "prompt": "Lift both hands. Pinch both cheeks and stretch them sideways, widen the eyes, release. Cup both cheeks and press them inward until the lips pucker. Squeeze the eyes shut briefly. Let go and grin at the camera.",
+  "fps": 24,
+  "duration": 5,
+  "markers": [
+    {
+      "t": 0.125,
+      "label": "Lift"
+    },
+    {
+      "t": 1.0,
+      "label": "Contact"
+    },
+    {
+      "t": 1.5,
+      "label": "Stretch"
+    },
+    {
+      "t": 2.208333,
+      "label": "Release grip"
+    },
+    {
+      "t": 2.583333,
+      "label": "Open hands"
+    },
+    {
+      "t": 3.125,
+      "label": "Squish"
+    },
+    {
+      "t": 3.541667,
+      "label": "Squeeze"
+    },
+    {
+      "t": 4.083333,
+      "label": "Let go"
+    },
+    {
+      "t": 4.583333,
+      "label": "Grin"
+    }
+  ],
+  "keys": [
+    {
+      "t": 0.0,
+      "v": {
+        "handRaise_L": 0,
+        "handRaise_R": 0,
+        "yaw": -1.6,
+        "pitch": -1,
+        "roll": 0.5,
+        "lookX": 0.07,
+        "lookY": 0.01,
+        "mouthSmile_L": 0.075,
+        "mouthSmile_R": 0.075
+      }
+    },
+    {
+      "t": 0.125,
+      "v": {
+        "handRaise_L": 0,
+        "handRaise_R": 0,
+        "lookY": 0
+      }
+    },
+    {
+      "t": 0.291667,
+      "v": {
+        "lookY": -0.52,
+        "eyeBlink_L": 0,
+        "eyeBlink_R": 0,
+        "browOuterUp_L": 0,
+        "browOuterUp_R": 0
+      }
+    },
+    {
+      "t": 0.375,
+      "v": {
+        "eyeBlink_L": 1,
+        "eyeBlink_R": 1
+      }
+    },
+    {
+      "t": 0.5,
+      "v": {
+        "eyeBlink_L": 0,
+        "eyeBlink_R": 0,
+        "handRaise_L": 0.71,
+        "handRaise_R": 0.64,
+        "pitch": -3.2,
+        "roll": 1.3,
+        "yaw": 0,
+        "lookX": 0
+      }
+    },
+    {
+      "t": 0.666667,
+      "v": {
+        "handRaise_L": 0.974,
+        "handRaise_R": 0.948,
+        "lookY": -0.22
+      }
+    },
+    {
+      "t": 0.791667,
+      "v": {
+        "handRaise_L": 1,
+        "handRaise_R": 1,
+        "handPinch_L": 0,
+        "handPinch_R": 0,
+        "lookY": 0.03,
+        "mouthSmile_L": 0,
+        "mouthSmile_R": 0,
+        "jawOpen": 0
+      }
+    },
+    {
+      "t": 1.0,
+      "v": {
+        "handPinch_L": 1,
+        "handPinch_R": 1,
+        "cheekPull_L": 0,
+        "cheekPull_R": 0,
+        "eyeWide_L": 0,
+        "eyeWide_R": 0,
+        "browInnerUp_L": 0.09,
+        "browInnerUp_R": 0.09,
+        "browOuterUp_L": 0.17,
+        "browOuterUp_R": 0.17,
+        "pitch": -0.5,
+        "roll": 0.7,
+        "lookY": 0.02
+      }
+    },
+    {
+      "t": 1.25,
+      "v": {
+        "cheekPull_L": 0.55,
+        "cheekPull_R": 0.45,
+        "jawOpen": 0.09,
+        "eyeWide_L": 0.14,
+        "eyeWide_R": 0.14
+      }
+    },
+    {
+      "t": 1.5,
+      "v": {
+        "cheekPull_L": 1,
+        "cheekPull_R": 0.97,
+        "eyeWide_L": 0.5,
+        "eyeWide_R": 0.5,
+        "browOuterUp_L": 0.69,
+        "browOuterUp_R": 0.64,
+        "browInnerUp_L": 0.41,
+        "browInnerUp_R": 0.41,
+        "roll": -0.65,
+        "pitch": 0.6,
+        "lookY": -0.025,
+        "jawOpen": 0.2
+      }
+    },
+    {
+      "t": 1.75,
+      "v": {
+        "cheekPull_L": 0.964,
+        "cheekPull_R": 1,
+        "eyeWide_L": 0.37,
+        "eyeWide_R": 0.37,
+        "browOuterUp_L": 0.51,
+        "browOuterUp_R": 0.65,
+        "browInnerUp_L": 0.3,
+        "browInnerUp_R": 0.3,
+        "pitch": 0.2,
+        "lookY": 0,
+        "jawOpen": 0.18
+      }
+    },
+    {
+      "t": 1.875,
+      "v": {
+        "cheekPull_L": 0.955,
+        "cheekPull_R": 0.955,
+        "handPinch_L": 1,
+        "handPinch_R": 1
+      }
+    },
+    {
+      "t": 2.208333,
+      "v": {
+        "cheekPull_L": 0,
+        "cheekPull_R": 0,
+        "handPinch_L": 1,
+        "handPinch_R": 1,
+        "eyeWide_L": 0,
+        "eyeWide_R": 0,
+        "jawOpen": 0.045,
+        "eyeBlink_L": 0,
+        "eyeBlink_R": 0
+      }
+    },
+    {
+      "t": 2.291667,
+      "v": {
+        "eyeBlink_L": 1,
+        "eyeBlink_R": 1
+      }
+    },
+    {
+      "t": 2.458333,
+      "v": {
+        "handPinch_L": 0,
+        "handPinch_R": 0,
+        "eyeBlink_L": 0,
+        "eyeBlink_R": 0,
+        "faceSquish_L": 0,
+        "faceSquish_R": 0,
+        "mouthPucker": 0,
+        "eyeSquint_L": 0,
+        "eyeSquint_R": 0,
+        "browOuterUp_L": 0.05,
+        "browOuterUp_R": 0.05,
+        "browInnerUp_L": 0.07,
+        "browInnerUp_R": 0.07,
+        "roll": 0.85,
+        "pitch": -1.55
+      }
+    },
+    {
+      "t": 2.583333,
+      "v": {
+        "faceSquish_L": 0.125,
+        "faceSquish_R": 0.125,
+        "mouthPucker": 0
+      }
+    },
+    {
+      "t": 2.916667,
+      "v": {
+        "faceSquish_L": 0.83,
+        "faceSquish_R": 0.77,
+        "eyeSquint_L": 0.24,
+        "eyeSquint_R": 0.24,
+        "mouthPucker": 0.44,
+        "lookY": 0.01
+      }
+    },
+    {
+      "t": 3.125,
+      "v": {
+        "faceSquish_L": 1,
+        "faceSquish_R": 1,
+        "mouthPucker": 0.79,
+        "jawOpen": 0.088,
+        "eyeSquint_L": 0.52,
+        "eyeSquint_R": 0.52,
+        "browInnerUp_L": 0.36,
+        "browInnerUp_R": 0.36,
+        "browOuterUp_L": 0.1,
+        "browOuterUp_R": 0.1,
+        "lookY": 0.23,
+        "roll": 1.8,
+        "pitch": -0.45
+      }
+    },
+    {
+      "t": 3.291667,
+      "v": {
+        "faceSquish_L": 0.988,
+        "faceSquish_R": 1,
+        "mouthPucker": 0.88,
+        "eyeSquint_L": 0.6,
+        "eyeSquint_R": 0.6,
+        "eyeBlink_L": 0,
+        "eyeBlink_R": 0
+      }
+    },
+    {
+      "t": 3.416667,
+      "v": {
+        "eyeBlink_L": 0.88,
+        "eyeBlink_R": 0.88,
+        "eyeSquint_L": 0.12,
+        "eyeSquint_R": 0.12
+      }
+    },
+    {
+      "t": 3.541667,
+      "v": {
+        "eyeBlink_L": 0.97,
+        "eyeBlink_R": 0.97,
+        "faceSquish_L": 1,
+        "faceSquish_R": 1,
+        "lookY": 0.03,
+        "mouthPucker": 0.86
+      }
+    },
+    {
+      "t": 3.666667,
+      "v": {
+        "eyeBlink_L": 0,
+        "eyeBlink_R": 0,
+        "eyeSquint_L": 0.18,
+        "eyeSquint_R": 0.18,
+        "faceSquish_L": 0.956,
+        "faceSquish_R": 0.956,
+        "handRaise_L": 1,
+        "handRaise_R": 1,
+        "roll": 0.8
+      }
+    },
+    {
+      "t": 3.875,
+      "v": {
+        "handRaise_L": 0.95,
+        "handRaise_R": 0.95,
+        "faceSquish_L": 0.65,
+        "faceSquish_R": 0.65,
+        "browOuterUp_L": 0.15,
+        "browOuterUp_R": 0.15
+      }
+    },
+    {
+      "t": 4.083333,
+      "v": {
+        "faceSquish_L": 0,
+        "faceSquish_R": 0,
+        "handRaise_L": 0.65,
+        "handRaise_R": 0.69,
+        "eyeSquint_L": 0,
+        "eyeSquint_R": 0,
+        "mouthPucker": 0,
+        "jawOpen": 0.04,
+        "pitch": 0.35,
+        "mouthSmile_L": 0,
+        "mouthSmile_R": 0,
+        "cheekSquint_L": 0,
+        "cheekSquint_R": 0
+      }
+    },
+    {
+      "t": 4.375,
+      "v": {
+        "handRaise_L": 0,
+        "handRaise_R": 0,
+        "roll": -2.1,
+        "yaw": 1.9,
+        "lookX": -0.1,
+        "pitch": 1.1,
+        "lookY": -0.05,
+        "browInnerUp_L": 0,
+        "browInnerUp_R": 0
+      }
+    },
+    {
+      "t": 4.583333,
+      "v": {
+        "mouthSmile_L": 0.83,
+        "mouthSmile_R": 0.72,
+        "cheekSquint_L": 0.24,
+        "cheekSquint_R": 0.24,
+        "jawOpen": 0.17,
+        "browOuterUp_L": 0.25,
+        "browOuterUp_R": 0.25
+      }
+    },
+    {
+      "t": 4.958333,
+      "v": {
+        "mouthSmile_L": 0.66,
+        "mouthSmile_R": 0.61,
+        "cheekSquint_L": 0.14,
+        "cheekSquint_R": 0.14,
+        "jawOpen": 0.11,
+        "roll": -1.2,
+        "pitch": -0.55,
+        "lookY": 0.02,
+        "lookX": -0.05,
+        "yaw": 1,
+        "browOuterUp_L": 0.07,
+        "browOuterUp_R": 0.07
+      }
+    }
+  ]
+}

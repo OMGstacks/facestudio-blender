@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-label="Left hand slider keys for the five second double tug and squeeze">
+<rect width="1200" height="430" fill="#101e30" rx="16"/>
+<g font-family="Arial, sans-serif" fill="#edf5f7">
+<text x="40" y="49" font-size="32" font-weight="700" fill="#edf5f7" text-anchor="start">The double tug</text>
+<text x="1142" y="46" font-size="17" font-weight="700" fill="#A0B9D0" text-anchor="end">LEFT HAND    /    24 FPS    /    5 SEC</text>
+<path d="M225.0 96V353" stroke="#385067" stroke-dasharray="4 5"/>
+<text x="225.0" y="384" font-size="18" font-weight="600" fill="#D2DEED" text-anchor="middle">1</text>
+<path d="M409.8 96V353" stroke="#385067" stroke-dasharray="4 5"/>
+<text x="409.8" y="384" font-size="18" font-weight="600" fill="#D2DEED" text-anchor="middle">25</text>
+<path d="M486.8 96V353" stroke="#385067" stroke-dasharray="4 5"/>
+<text x="486.8" y="384" font-size="18" font-weight="600" fill="#D2DEED" text-anchor="middle">35</text>
+<path d="M533.0 96V353" stroke="#385067" stroke-dasharray="4 5"/>
+<text x="533.0" y="384" font-size="18" font-weight="600" fill="#D2DEED" text-anchor="middle">41</text>
+<path d="M571.5 96V353" stroke="#385067" stroke-dasharray="4 5"/>
+<text x="571.5" y="384" font-size="18" font-weight="600" fill="#D2DEED" text-anchor="middle">46</text>
+<path d="M633.1 96V353" stroke="#385067" stroke-dasharray="4 5"/>
+<text x="633.1" y="384" font-size="18" font-weight="600" fill="#D2DEED" text-anchor="middle">54</text>
+<path d="M679.3 96V353" stroke="#385067" stroke-dasharray="4 5"/>
+<text x="679.3" y="384" font-size="18" font-weight="600" fill="#D2DEED" text-anchor="middle">60</text>
+<path d="M802.5 96V353" stroke="#385067" stroke-dasharray="4 5"/>
+<text x="802.5" y="384" font-size="18" font-weight="600" fill="#D2DEED" text-anchor="middle">76</text>
+<path d="M879.5 96V353" stroke="#385067" stroke-dasharray="4 5"/>
+<text x="879.5" y="384" font-size="18" font-weight="600" fill="#D2DEED" text-anchor="middle">86</text>
+<path d="M971.9 96V353" stroke="#385067" stroke-dasharray="4 5"/>
+<text x="971.9" y="384" font-size="18" font-weight="600" fill="#D2DEED" text-anchor="middle">98</text>
+<path d="M1141.3000000000002 96V353" stroke="#385067" stroke-dasharray="4 5"/>
+<text x="1141.3000000000002" y="384" font-size="18" font-weight="600" fill="#D2DEED" text-anchor="middle">120</text>
+<text x="40" y="384" font-size="15" font-weight="700" fill="#A0B9D0" text-anchor="start">FRAME</text>
+<text x="402.1" y="85" font-size="15" font-weight="700" fill="#B8D4E6" text-anchor="middle">GRIP</text>
+<text x="525.3" y="85" font-size="15" font-weight="700" fill="#B8D4E6" text-anchor="middle">TWO PULLS</text>
+<text x="663.9000000000001" y="85" font-size="15" font-weight="700" fill="#B8D4E6" text-anchor="middle">RELEASE</text>
+<text x="841.0" y="85" font-size="15" font-weight="700" fill="#B8D4E6" text-anchor="middle">SQUISH</text>
+<text x="1056.6" y="85" font-size="15" font-weight="700" fill="#B8D4E6" text-anchor="middle">GRIN</text>
+<text x="40" y="139" font-size="22" font-weight="700" fill="#BCADFF" text-anchor="start">Raise</text>
+<path d="M225 149H1142" stroke="#385067"/>
+<polyline stroke="#BCADFF" stroke-width="3.5" fill="none" stroke-linejoin="round" points="225.0,149 248.1,149 317.4,120.6 348.2,110.03999999999999 371.3,109 902.6,109 941.1,109.8 979.6,123.0 1033.5,149 1141.3000000000002,149"/>
+<circle cx="225.0" cy="149" r="4.4" fill="#BCADFF"/>
+<circle cx="248.1" cy="149" r="4.4" fill="#BCADFF"/>
+<circle cx="317.4" cy="120.6" r="4.4" fill="#BCADFF"/>
+<circle cx="348.2" cy="110.03999999999999" r="4.4" fill="#BCADFF"/>
+<circle cx="371.3" cy="109" r="4.4" fill="#BCADFF"/>
+<circle cx="902.6" cy="109" r="4.4" fill="#BCADFF"/>
+<circle cx="941.1" cy="109.8" r="4.4" fill="#BCADFF"/>
+<circle cx="979.6" cy="123.0" r="4.4" fill="#BCADFF"/>
+<circle cx="1033.5" cy="149" r="4.4" fill="#BCADFF"/>
+<circle cx="1141.3000000000002" cy="149" r="4.4" fill="#BCADFF"/>
+<text x="40" y="205" font-size="22" font-weight="700" fill="#6FE6CE" text-anchor="start">Pinch</text>
+<path d="M225 215H1142" stroke="#385067"/>
+<polyline stroke="#6FE6CE" stroke-width="3.5" fill="none" stroke-linejoin="round" points="225.0,215 371.3,215 409.8,175 571.5,175 586.9000000000001,175 633.1,175 679.3,215 1141.3000000000002,215"/>
+<circle cx="225.0" cy="215" r="4.4" fill="#6FE6CE"/>
+<circle cx="371.3" cy="215" r="4.4" fill="#6FE6CE"/>
+<circle cx="409.8" cy="175" r="4.4" fill="#6FE6CE"/>
+<circle cx="571.5" cy="175" r="4.4" fill="#6FE6CE"/>
+<circle cx="586.9000000000001" cy="175" r="4.4" fill="#6FE6CE"/>
+<circle cx="633.1" cy="175" r="4.4" fill="#6FE6CE"/>
+<circle cx="679.3" cy="215" r="4.4" fill="#6FE6CE"/>
+<circle cx="1141.3000000000002" cy="215" r="4.4" fill="#6FE6CE"/>
+<text x="40" y="271" font-size="22" font-weight="700" fill="#FCD380" text-anchor="start">Pull</text>
+<path d="M225 281H1142" stroke="#385067"/>
+<polyline stroke="#FCD380" stroke-width="3.5" fill="none" stroke-linejoin="round" points="225.0,281 409.8,281 440.6,271.2 456.0,257.0 486.8,241 502.2,241.32 533.0,247.2 548.4000000000001,242.72 571.5,241 586.9000000000001,241.32 610.0,259.0 633.1,281 1141.3000000000002,281"/>
+<circle cx="225.0" cy="281" r="4.4" fill="#FCD380"/>
+<circle cx="409.8" cy="281" r="4.4" fill="#FCD380"/>
+<circle cx="440.6" cy="271.2" r="4.4" fill="#FCD380"/>
+<circle cx="456.0" cy="257.0" r="4.4" fill="#FCD380"/>
+<circle cx="486.8" cy="241" r="4.4" fill="#FCD380"/>
+<circle cx="502.2" cy="241.32" r="4.4" fill="#FCD380"/>
+<circle cx="533.0" cy="247.2" r="4.4" fill="#FCD380"/>
+<circle cx="548.4000000000001" cy="242.72" r="4.4" fill="#FCD380"/>
+<circle cx="571.5" cy="241" r="4.4" fill="#FCD380"/>
+<circle cx="586.9000000000001" cy="241.32" r="4.4" fill="#FCD380"/>
+<circle cx="610.0" cy="259.0" r="4.4" fill="#FCD380"/>
+<circle cx="633.1" cy="281" r="4.4" fill="#FCD380"/>
+<circle cx="1141.3000000000002" cy="281" r="4.4" fill="#FCD380"/>
+<text x="40" y="337" font-size="22" font-weight="700" fill="#FF9E88" text-anchor="start">Squish</text>
+<path d="M225 347H1142" stroke="#385067"/>
+<polyline stroke="#FF9E88" stroke-width="3.5" fill="none" stroke-linejoin="round" points="225.0,347 679.3,347 702.4000000000001,342.4 756.3000000000001,319.0 764.0,315.8 802.5,307 833.3000000000001,308.36 856.4,307 879.5,307 902.6,307.4 918.0,310.2 941.1,327.8 971.9,347 979.6,347 1141.3000000000002,347"/>
+<circle cx="225.0" cy="347" r="4.4" fill="#FF9E88"/>
+<circle cx="679.3" cy="347" r="4.4" fill="#FF9E88"/>
+<circle cx="702.4000000000001" cy="342.4" r="4.4" fill="#FF9E88"/>
+<circle cx="756.3000000000001" cy="319.0" r="4.4" fill="#FF9E88"/>
+<circle cx="764.0" cy="315.8" r="4.4" fill="#FF9E88"/>
+<circle cx="802.5" cy="307" r="4.4" fill="#FF9E88"/>
+<circle cx="833.3000000000001" cy="308.36" r="4.4" fill="#FF9E88"/>
+<circle cx="856.4" cy="307" r="4.4" fill="#FF9E88"/>
+<circle cx="879.5" cy="307" r="4.4" fill="#FF9E88"/>
+<circle cx="902.6" cy="307.4" r="4.4" fill="#FF9E88"/>
+<circle cx="918.0" cy="310.2" r="4.4" fill="#FF9E88"/>
+<circle cx="941.1" cy="327.8" r="4.4" fill="#FF9E88"/>
+<circle cx="971.9" cy="347" r="4.4" fill="#FF9E88"/>
+<circle cx="979.6" cy="347" r="4.4" fill="#FF9E88"/>
+<circle cx="1141.3000000000002" cy="347" r="4.4" fill="#FF9E88"/>
+<text x="40" y="412" font-size="16" font-weight="400" fill="#9FBACC" text-anchor="start">Dots mark slider values. Lines connect the keys. Blender eases the motion between them.</text>
+</g></svg>
