@@ -3,7 +3,7 @@
 The ready-to-play files do not need the original OBJ collection. To rebuild the neutral master, work in a **separate copy** because the builders replace the master files in that copy.
 
 1. Install Blender 4.5 LTS and Git. Run the following commands from the project root. Replace `blender` with the Blender executable path if needed.
-2. The first builder checks the expression list and constructs the face, controls, eyes, camera and lighting. The second adapts the hand geometry and adds wrist and cheek drivers.
+2. The first builder checks the expression list and constructs the face, controls, eyes, camera and lighting. The second adapts the hand geometry and adds wrist and cheek drivers. The third reads that hands master and writes `FaceStudio-Dance.blend` with the extra facial and shoulder controls.
 3. The supplied examples preserve their original direction. Running the first cheek shot again uses a slightly refined wrist path as the hands turn inward.
 
 ```sh
@@ -11,7 +11,18 @@ git clone https://github.com/USC-ICT/ICT-FaceKit.git source/ICT-FaceKit
 git -C source/ICT-FaceKit checkout da5f95a607f5e6b37755b38d3385d7f2853732e5
 blender -b --factory-startup --python-exit-code 1 -P tools/build.py
 blender -b --factory-startup --python-exit-code 1 -P tools/hands.py
+blender -b --factory-startup --python-exit-code 1 -P tools/dance_rig.py
 ```
+
+## Rebuild the music
+
+[FaceDance.blend](../examples/FaceDance.blend) has a packed sound strip. To create another musical performance, run the command below. The [take builder](../tools/take.py) uses Blender's bundled NumPy to synthesize `audio/FaceDance-120.wav` if missing, packs it into the new take and adds the [stage light cues](../tools/dance_lights.py). The repository omits the separate WAV.
+
+```sh
+python3 run.py take FaceDanceNew --shot shots/face-dance.json --preview
+```
+
+After changing [the synth](../tools/beat120.py), run `python3 tools/beat120.py` to replace the local WAV. Then build a take with a fresh name. Earlier Blender files retain their packed audio. On Windows, use `py -3` in place of `python3`. The synth produces 384,000 stereo sample frames at 48 kHz and 16 bits. Its four bars use original synthesized sounds. The synthesizer code and tutorials share the [MIT license](../LICENSE).
 
 ## Run the checks
 
@@ -19,10 +30,13 @@ blender -b --factory-startup --python-exit-code 1 -P tools/hands.py
 python3 -B tools/test_prompt.py
 blender -b FaceStudio-Hands.blend --python-exit-code 1 -P tools/panel.py -P tools/test_hands.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_elastic.py
+blender -b --factory-startup --python-exit-code 1 -P tools/test_dance.py
 blender -b examples/SecondLook.blend --python-exit-code 1 -P tools/verify.py
 ```
 
 The hands check tests both sides, all ten curl offsets, the default prompt and a face-only reset. The elastic test compares the two example files. The wink checks in `verify.py` are specific to SecondLook. The optional `test_panel.py` is for the face-only master produced by the first builder.
+
+The [dance check](../tools/test_dance.py) opens the bundled example and the freshly built master. It checks the packed music, 16 timing markers, light cues and pose values. It also creates two temporary panel takes to check that controls reset.
 
 ## Asset notices
 

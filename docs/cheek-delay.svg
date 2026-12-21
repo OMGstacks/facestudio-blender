@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="374" viewBox="0 0 1120 374" role="img" aria-labelledby="title description">
+  <title id="title">One cheek, one beat later</title>
+  <desc id="description">The character's left cheek reaches full weight at frame 49. After editing, the right cheek reaches full weight at frame 61. Both return to zero at 70. Lines connect keys schematically.</desc>
+  <rect width="1120" height="374" rx="16" fill="#101e30"/>
+  <g font-family="Arial, sans-serif" fill="#edf5f7">
+    <text x="44" y="49" font-size="30" font-weight="bold">One cheek, one beat later</text>
+    <text x="1078" y="47" text-anchor="end" font-size="18" fill="#a0b9d0">120 BPM   /   24 FPS</text>
+    <g fill="none" stroke-width="1.5" stroke="#385067">
+      <path d="M240 128H1046M240 193H1046M240 224H1046M240 289H1046"/>
+      <path d="M240 117V305M302 117V305M891 117V305M984 117V305M1046 117V305" stroke-dasharray="4 5"/>
+      <path d="M395 110V305M767 110V305" stroke="#9fbacc" stroke-dasharray="6 4"/>
+      <path d="M395 101V92H504M658 92H767V101" stroke="#9fbacc"/>
+    </g>
+    <g font-size="19" font-weight="bold" text-anchor="middle">
+      <text x="395" y="77">Beat 5</text><text x="767" y="77">Beat 6</text>
+      <text x="581" y="99" fill="#b8d4e6">12 frames</text>
+    </g>
+    <g font-size="22" font-weight="bold">
+      <text x="44" y="165" fill="#6fe6ce">Left cheek</text>
+      <text x="44" y="261" fill="#fcd380">Right cheek</text>
+    </g>
+    <g font-size="17" text-anchor="end" fill="#b8d4e6">
+      <text x="216" y="134">1</text><text x="216" y="199">0</text>
+      <text x="216" y="230">1</text><text x="216" y="295">0</text>
+    </g>
+    <g fill="#6fe6ce">
+      <path stroke="#6fe6ce" stroke-width="4" fill="none" d="M240 193L302 177.4L395 128H891L984 154.65L1046 193"/>
+      <circle cx="240" cy="193" r="5"/><circle cx="302" cy="177.4" r="5"/><circle cx="395" cy="128" r="8"/>
+      <circle cx="891" cy="128" r="5"/><circle cx="984" cy="154.65" r="5"/><circle cx="1046" cy="193" r="5"/>
+    </g>
+    <g fill="#fcd380">
+      <path stroke="#fcd380" stroke-width="4" fill="none" d="M240 289H395L767 224H891L984 250.65L1046 289"/>
+      <circle cx="240" cy="289" r="5"/><circle cx="302" cy="289" r="5"/><circle cx="395" cy="289" r="5"/>
+      <circle cx="767" cy="224" r="8"/><circle cx="891" cy="224" r="5"/><circle cx="984" cy="250.65" r="5"/><circle cx="1046" cy="289" r="5"/>
+    </g>
+    <text x="44" y="331" font-size="17" font-weight="bold" fill="#b8d4e6">FRAME</text>
+    <g font-size="19" text-anchor="middle" fill="#d2deed">
+      <text x="240" y="331">44</text><text x="302" y="331">46</text>
+      <text x="395" y="331" font-weight="bold" fill="#6fe6ce">49</text>
+      <text x="767" y="331" font-weight="bold" fill="#fcd380">61</text>
+      <text x="891" y="331">65</text><text x="984" y="331">68</text><text x="1046" y="331">70</text>
+    </g>
+    <text x="44" y="359" font-size="16" fill="#9fbacc">Dots mark keyed weights. Blender eases the motion between keys.</text>
+  </g>
+</svg>

@@ -3,7 +3,7 @@ import argparse, json, math, sys, re
 from pathlib import Path
 import bpy
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from channels import ROOT, LIMITS, HANDLES, AIM, ANGLES, HAND_PROPS
+from channels import ROOT, LIMITS, HANDLES, AIM, ANGLES, HAND_PROPS, DANCE_PROPS
 from prompt import compile_prompt
 
 def num(n,field,lo,hi):
@@ -31,7 +31,14 @@ def check(shot,rig=None):
             if frame in track: raise ValueError(f"Duplicate {channel} at frame {frame}")
             track[frame]=num(x,channel,*LIMITS[channel])
     if not positions: raise ValueError('Empty shot')
+    if not isinstance(shot.get('face_dance', False), bool):
+        raise ValueError('face_dance must be true or false.')
+    if shot.get('face_dance') and (fps!=24 or duration!=8 or shot.get('bpm',120)!=120):
+        raise ValueError('Face Dance needs an 8 second shot at 24 fps and 120 BPM.')
     if rig is not None:
+        for key in positions.keys() & set(DANCE_PROPS):
+            if key not in rig.pose.bones['Face']:
+                raise ValueError(f'{key} needs the dance master. Open a fresh dance session.')
         for channel in positions.keys() & HAND_PROPS.keys():
             controller = rig.pose.bones.get(HAND_PROPS[channel])
             if controller is None or channel not in controller:
@@ -40,6 +47,10 @@ def check(shot,rig=None):
     return fps,last,positions
 
 def master_for(shot):
+    dance=ROOT/'FaceStudio-Dance.blend'
+    if shot.get('face_dance') or any(set(k['v']).intersection(DANCE_PROPS) for k in shot['keys']):
+        if not dance.is_file():raise FileNotFoundError('This take requires FaceStudio-Dance.blend')
+        return dance
     hands=ROOT/'FaceStudio-Hands.blend'
     if hands.is_file():return hands
     _,_,channels=check(shot)
@@ -81,6 +92,24 @@ def bake(s,rig,shot,name):
     for marker in shot.get('markers',[]):
         s.timeline_markers.new(marker['label'],frame=min(last,1+round(marker['t']*fps)))
     bpy.data.texts.new('Direction.json').write(json.dumps(shot,ensure_ascii=False,indent=2))
+    if shot.get('face_dance'):
+        import dance_lights
+        dance_lights.setup(s)
+        music=ROOT/'audio'/'FaceDance-120.wav'
+        if not music.exists():
+            # Use Blender's own NumPy. No audio file is needed in the checkout.
+            import beat120
+            beat120.main()
+        editor=s.sequence_editor_create()
+        strips=editor.strips if hasattr(editor,'strips') else editor.sequences
+        track=strips.new_sound('Face Dance  /  120 BPM',str(music),1,1)
+        if track.frame_final_duration!=192:
+            raise ValueError('FaceDance-120.wav must be 8 seconds. Regenerate it with tools/beat120.py.')
+        bpy.ops.file.pack_all()
+        if not track.sound.packed_file:raise RuntimeError('Missing packed soundtrack')
+        track.sound.filepath='//../audio/FaceDance-120.wav'
+        s.sync_mode='AUDIO_SYNC'
+        s['Tempo']=120
     s['Direction']=shot.get('prompt','')
     s.render.filepath='//frames/'+name+'_'
     s.frame_set(1)
@@ -89,7 +118,7 @@ def bake(s,rig,shot,name):
 
 def preview(s,output):
     # These preview settings are temporary. The saved take stays at portrait resolution.
-    s.render.resolution_x=480;s.render.resolution_y=640 if s.get('Elastic cheeks') else 600
+    s.render.resolution_x=480;s.render.resolution_y=640 if s.get('Elastic cheeks') or s.get('Dance controls') else 600
     s.render.resolution_percentage=100
     s.render.use_persistent_data=True
     s.cycles.samples=5;s.cycles.max_bounces=2;s.cycles.diffuse_bounces=1
@@ -101,7 +130,7 @@ def preview(s,output):
     s.render.ffmpeg.codec='H264'
     s.render.ffmpeg.constant_rate_factor='HIGH'
     s.render.ffmpeg.ffmpeg_preset='GOOD'
-    s.render.ffmpeg.audio_codec='NONE'
+    s.render.ffmpeg.audio_codec='AAC' if s.get('Tempo') else 'NONE'
     s.render.filepath=str(output)
     if 'FINISHED' not in bpy.ops.render.render(animation=True):raise RuntimeError('Render stopped')
 

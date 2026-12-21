@@ -112,6 +112,29 @@ def _gesture(verb, state):
             return [(4, pose)] if action == "look" else [(3, pose), (5, pose), (5, restore(pose))]
         channel = ("roll" if action == "tilt" else "yaw") if horiz else "pitch"
         return [(9, {channel: sign * (21 if channel == "yaw" else 11)})]
+    if verb in ("fish face", "make a fish face", "suck in cheeks"):
+        p = {**_pair("cheekSuck", 1), "mouthPucker": 1, "mouthFunnel": .28, "jawOpen": .045}
+        return [(6, p), (7, p), (5, restore(p))]
+    if verb in ("tongue out", "stick out tongue", "stick tongue out", "raspberry", "blow a raspberry"):
+        p = {"jawOpen": .55, "tongueOut": 1, "tongueCurl": -.28, **_pair("mouthSmile", .36)}
+        hold = [(7, p)]
+        if "raspberry" in verb:
+            hold = [(2, {"tongueCurl": value}) for value in (.28, -.41, .32, -.32, .22, -.36)]
+        return [(6, p)] + hold + [(3, {"tongueOut": 0}), (4, restore(p))]
+    if verb in ("roll eyes", "eye roll"):
+        p = {"lookX": 0, "lookY": 1, "eyeRoll": .94, "roll": 9}
+        return [(6, p), (4, {**p, "lookX": .69}), (6, restore(p))]
+    if verb in ("kiss", "blow a kiss"):
+        p = {"kiss": 1, "mouthPucker": 1, "mouthFunnel": .36, "jawForward": .42, **_pair("eyeBlink", 1)}
+        return [(6, p), (5, p), (5, restore(p))]
+    if verb in ("scream", "silent scream"):
+        p = {"jawOpen": 1, **_pair("eyeWide", .95), **_pair("mouthUpperUp", .48),
+             **_pair("mouthStretch", .62), **_pair("browInnerUp", 1), **_pair("shoulder", .89)}
+        return [(4, p), (8, p), (5, restore(p))]
+    match = re.fullmatch(r"(?:shrug|lift)(?: (left|right))?(?: shoulders?)?", verb)
+    if match:
+        p = sided("shoulder", .86, match[1])
+        return [(5, p), (3, p), (6, restore(p))]
     if verb in ("nod", "nod head"):
         angle = state.get("pitch", 0)
         return [(5, {"pitch": angle - 8}), (7, {"pitch": angle})]

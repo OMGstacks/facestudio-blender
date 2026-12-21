@@ -3,8 +3,10 @@ import json
 import unittest
 
 if __package__:
+    from .channels import DANCE_PROPS, LIMITS, ROOT
     from .prompt import compile_prompt
 else:
+    from channels import DANCE_PROPS, LIMITS, ROOT
     from prompt import compile_prompt
 
 
@@ -89,6 +91,40 @@ class PromptTest(unittest.TestCase):
                 lo, hi = (-30, 30) if channel in ("pitch", "yaw", "roll") else (0, 1)
                 self.assertTrue(lo <= value <= hi)
         self.assertFalse(any(shot["keys"][-1]["v"].values()))
+
+    def test_dance_actions_on_beats(self):
+        shot = compile_prompt("Fish face on beat 5, blow a raspberry on beat 7, "
+                              "roll eyes on beat 10, kiss on beat 12, shrug left on beat 13, "
+                              "scream on beat 15", bpm=120)
+        self.assertFalse(shot.get("face_dance"))
+        for side in "LR":
+            self.assertEqual(dict(frames(shot, "cheekSuck_" + side))[48], 1)
+        self.assertEqual(dict(frames(shot, "tongueOut"))[72], 1)
+        self.assertEqual(dict(frames(shot, "jawOpen"))[72], .55)
+        curl = dict(frames(shot, "tongueCurl"))
+        self.assertLess(curl[72] * curl[74], 0)
+        self.assertGreater(dict(frames(shot, "eyeRoll"))[108], .9)
+        self.assertEqual(dict(frames(shot, "kiss"))[132], 1)
+        self.assertGreater(dict(frames(shot, "shoulder_L"))[144], 0)
+        self.assertFalse(any(value for offset, value in frames(shot, "shoulder_R") if offset <= 144))
+        self.assertEqual(dict(frames(shot, "jawOpen"))[168], 1)
+        for channel in DANCE_PROPS:
+            if frames(shot, channel):
+                self.assertEqual(frames(shot, channel)[-1][1], 0, channel)
+
+    def test_bundled_dance_shot(self):
+        shot = json.loads((ROOT / "shots" / "face-dance.json").read_text(encoding="utf-8"))
+        self.assertTrue(shot["face_dance"])
+        self.assertEqual((shot["fps"], shot["bpm"], shot["duration"]), (24, 120, 8))
+        self.assertEqual([m["t"] * 24 for m in shot["markers"]], list(range(0, 192, 12)))
+        for channel in DANCE_PROPS:
+            values = frames(shot, channel)
+            self.assertTrue(any(value for _, value in values), channel)
+            self.assertEqual(values[-1][1], 0, channel)
+        for key in shot["keys"]:
+            for channel, value in key["v"].items():
+                low, high = LIMITS[channel]
+                self.assertTrue(low <= value <= high, channel)
 
     def test_clear_errors(self):
         for text in ["", "do some magic", "smile, spin", "smile on beat 0",

@@ -82,10 +82,12 @@ def main(argv=None):
     source.add_argument("--shot", type=Path, help="Path to a shot JSON file")
     source.add_argument("--prompt", help="Quoted action sequence, e.g. 'Blink, smile'")
     take.add_argument("--bpm", type=float, help="Tempo for a prompt (default 100)")
-    take.add_argument("--preview", action="store_true", help="Also render a silent MP4")
+    take.add_argument("--preview", action="store_true", help="Render an MP4, including music for the Face Dance shot")
     args = parser.parse_args(argv)
 
-    master = ROOT / "FaceStudio-Hands.blend"
+    master = ROOT / "FaceStudio-Dance.blend"
+    if not master.is_file():
+        master = ROOT / "FaceStudio-Hands.blend"
     tools = ROOT / "tools"
     output = ROOT / "output"
     try:

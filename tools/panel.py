@@ -3,7 +3,7 @@ from pathlib import Path
 import bpy, sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from take import bake,check
-from channels import SHAPES,HANDLES,AIM,ANGLES,HAND_PROPS
+from channels import SHAPES,HANDLES,AIM,ANGLES,HAND_PROPS,DANCE_PROPS
 from prompt import compile_prompt
 
 DEFAULT="Look away, slowly turn back, raise your left eyebrow, smirk, then wink on the fourth beat"
@@ -25,6 +25,8 @@ def reset_controls(rig):
     for key in SHAPES:
         if key not in HANDLES:
             bones['Face'][key]=0.
+    for key in DANCE_PROPS:
+        if key in bones["Face"]:bones["Face"][key]=0.
     for key,name in HAND_PROPS.items():
         if name in bones and key in bones[name]:
             bones[name][key]=0.
@@ -92,9 +94,21 @@ class FACESTUDIO_PT_prompt(bpy.types.Panel):
             layout.label(text=s.objects['FaceRig'].animation_data.action.name,icon='KEYFRAME_HLT')
             layout.label(text=f'{s.frame_end} frames    /    {s.render.fps} fps')
             layout.operator('screen.animation_play',text='Play or pause',icon='PLAY')
+        if s.get('Dance controls'):
+            col=layout.box()
+            col.label(text='Performance controls',icon='ARMATURE_DATA')
+            rig=s.objects['FaceRig']
+            for key in DANCE_PROPS:
+                col.prop(rig.pose.bones['Face'],'["'+key+'"]',slider=True)
+            if 'stageIntensity' in rig:
+                col.prop(rig,'["stageIntensity"]',slider=True)
+            col.label(text='Tongue needs an open jaw.')
         tips=layout.box()
         tips.label(text='Try a sequence',icon='LIGHT')
-        if supports_hands(s):
+        if s.get('Dance controls'):
+            tips.label(text='Fish face, raspberry, roll eyes,')
+            tips.label(text='kiss, shrug left, scream')
+        elif supports_hands(s):
             tips.label(text='Pull both cheeks outward,')
             tips.label(text='squish my face, release, smile')
         else:
@@ -108,7 +122,7 @@ class FACESTUDIO_PT_prompt(bpy.types.Panel):
 def register():
     default=HANDS_DEFAULT if supports_hands(bpy.context.scene) else DEFAULT
     bpy.types.Scene.studio_prompt=bpy.props.StringProperty(name="Direction",default=default)
-    bpy.types.Scene.studio_tempo=bpy.props.FloatProperty(name="Tempo",default=100,min=20,max=400,precision=1)
+    bpy.types.Scene.studio_tempo=bpy.props.FloatProperty(name="Tempo",default=120 if bpy.context.scene.get('Dance controls') else 100,min=20,max=400,precision=1)
     bpy.utils.register_class(FACESTUDIO_OT_create)
     bpy.utils.register_class(FACESTUDIO_PT_prompt)
     if not bpy.app.background:

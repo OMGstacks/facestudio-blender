@@ -38,3 +38,8 @@ for side, sign in [('L',1),('R',-1)]:
         HANDLES[channel+'_'+side]=(bone+'.'+side,axis,travel)
 AIM={'lookX':('Gaze',0,.32),'lookY':('Gaze',2,.20)}
 ANGLES={'pitch':('Head',0,-radians(1)),'roll':('Head',1,radians(1)),'yaw':('Head',2,radians(1))}
+
+# Independent performance channels on the Face bone of the dance master.
+DANCE_PROPS = ('tongueOut', 'eyeRoll', 'kiss', 'tongueCurl', 'tongueSide', 'cheekSuck_L', 'cheekSuck_R', 'shoulder_L', 'shoulder_R')
+for key in DANCE_PROPS:
+    LIMITS[key] = (0.,1.) if key.startswith('cheekSuck') or key in ('tongueOut','eyeRoll','kiss') else (-1.,1.)

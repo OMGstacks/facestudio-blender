@@ -9,6 +9,7 @@ In Blender 4.5 LTS, open a file from [examples](../examples), move your pointer 
 | [SecondLook.blend](../examples/SecondLook.blend) | Eyes lead the head turn, then a raised brow and a wink |
 | [CheekTest.blend](../examples/CheekTest.blend) | Fingers pinch and release the cheeks before both palms press inward |
 | [CheekExtreme.blend](../examples/CheekExtreme.blend) | A larger double tug, spring back and squeeze |
+| [FaceDance.blend](../examples/FaceDance.blend) | An eight-second performance with 16 beat markers, colored lights and the packed 120 BPM instrumental |
 
 Use **File → Save As** to keep an edited copy of an example.
 
@@ -16,7 +17,7 @@ Use **File → Save As** to keep an edited copy of an example.
 
 For the launcher, install Blender 4.5 LTS and Python 3. The launcher uses the Python standard library. Blender runs the animation scripts with its own Python. No extra Python packages, add-on installation or account are needed.
 
-1. Extract the whole download to a folder where you can save files. Keep `run.py`, `FaceStudio-Hands.blend`, `tools/` and `shots/` together.
+1. Extract the whole download to a folder where you can save files. Keep `run.py`, [FaceStudio-Dance.blend](../FaceStudio-Dance.blend), [FaceStudio-Hands.blend](../FaceStudio-Hands.blend), `tools/` and `shots/` together.
 2. Open Terminal on macOS or Linux, or PowerShell on Windows. Type `cd ` followed by the quoted path to the folder containing `run.py`. For example, `cd "Downloads/facestudio-blender-main"` works from your home folder if the extracted folder has that name.
 3. Run the command for your system.
 
@@ -35,6 +36,8 @@ For the launcher, install Blender 4.5 LTS and Python 3. The launcher uses the Py
 
 The panel accepts short actions separated by commas or “then”. Try “Glance right, blink, raise left eyebrow, smirk, wink on beat 6”. Left and right are the character's own sides. Set **BPM** for beat timing. Beat 1 starts at frame 1.
 
+The launcher prefers the dance master and falls back to the hands master if the dance file is absent. On the dance master the panel starts at **120 BPM** and offers **Performance controls**. Try “Fish face, blow a raspberry, roll eyes, kiss, shrug left, scream”. These prompts make silent poses. The [timed dance shot](face-dance.md) adds the instrumental and stage lighting.
+
 The panel loads for this Blender session. Reopening a saved file directly gives you the rig and the editable animation. Run the launcher again for a fresh panel session. Use **Dope Sheet → Action Editor** to revisit earlier takes in the same session file.
 
 ## Make a take from the terminal
@@ -47,6 +50,8 @@ The `take` command runs Blender in the background. Choose a new name each time. 
 python3 run.py take FirstPull --prompt "Pull both cheeks outward, hold for 1 second, release, grin"
 python3 run.py take TimedWink --prompt "Blink, smirk, wink on beat 6" --bpm 100
 python3 run.py take BigStretch --shot shots/cheek-extreme.json --preview
+python3 run.py take DanceMoves --prompt "Fish face, blow a raspberry, roll eyes, kiss, shrug left, scream" --bpm 120
+python3 run.py take MyDance --shot shots/face-dance.json --preview
 ```
 
 **Windows PowerShell**
@@ -55,9 +60,13 @@ python3 run.py take BigStretch --shot shots/cheek-extreme.json --preview
 py -3 run.py take FirstPull --prompt "Pull both cheeks outward, hold for 1 second, release, grin"
 py -3 run.py take TimedWink --prompt "Blink, smirk, wink on beat 6" --bpm 100
 py -3 run.py take BigStretch --shot "shots\cheek-extreme.json" --preview
+py -3 run.py take DanceMoves --prompt "Fish face, blow a raspberry, roll eyes, kiss, shrug left, scream" --bpm 120
+py -3 run.py take MyDance --shot "shots\face-dance.json" --preview
 ```
 
-Look in `output/` for the editable `.blend` and a copy of the take's `.json` directions. Adding `--preview` also renders a silent MP4. Rendering takes longer than creating keyframes. To save time, try your first pass without `--preview`.
+Look in `output/` for the editable `.blend` and a copy of the take's `.json` directions. Adding `--preview` also renders an MP4. The [Face Dance shot](../shots/face-dance.json) includes AAC audio. Other examples and prompts render silently. Rendering takes longer than creating keyframes. To save time, try your first pass without `--preview`.
+
+The command line defaults to 100 BPM for prompts. Set `--bpm 120` for a 12-frame beat at 24 fps. This option sets the tempo for directions such as “wink on beat 4”. Shot files supply their own timing, so omit `--bpm` when using `--shot`.
 
 Use either `--prompt` or `--shot`. The phrase parser works best with short, literal actions. For overlapping gestures or separate left and right timing, edit a copy of [cheek-test.json](../shots/cheek-test.json), [cheek-extreme.json](../shots/cheek-extreme.json) or [second-look.json](../shots/second-look.json). Shot timing is in seconds. The elastic shot includes `"cheek_style": "elastic"` for the stronger stretch and wider framing. Relative shot paths start in your terminal's current folder. Outputs always go under the project folder.
 
@@ -88,7 +97,8 @@ python3 run.py
 
 ## If something goes wrong
 
-- **Missing master or tools.** Extract the full project and check that `FaceStudio-Hands.blend` is a Blender file. A tiny Git LFS pointer only contains a reference to the file.
+- **Missing master or tools.** Extract the full project and check both master files. A tiny Git LFS pointer only contains a reference to the file. The dance shot and its nine extra pose controls require `FaceStudio-Dance.blend`.
+- **No music.** Check that you opened `examples/FaceDance.blend` or made a take from `shots/face-dance.json`. Check the sound strip in the Video Sequencer. See [rebuilding the beat](source.md#rebuild-the-music).
 - **No panel.** Launch with `run.py` and check the 3D View sidebar in the new session. The terminal displays script errors.
 - **Unsupported action.** Try “Blink, smile” or use a shot file. The panel validates a new prompt before replacing the current action.
 - **Take name taken.** Pick a fresh name. A previous run may already have saved the Blender file even if rendering was interrupted.
