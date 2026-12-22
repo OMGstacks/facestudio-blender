@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="title desc">
+  <title id="title">The eyes hear the knock first</title>
+  <desc id="desc">A timeline shows eyes moving at frame 49, then the head starting six frames later at frame 55.</desc>
+  <rect width="960" height="280" rx="20" fill="#112132"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="38" y="47" font-size="25" font-weight="650" fill="#faf4e7">Don’t Turn Around</text>
+    <text x="913" y="46" font-size="19" text-anchor="end" fill="#b4ccdc">24 fps   /   120 BPM</text>
+    <g font-size="18" fill="#b4ccdc" text-anchor="middle">
+      <text x="154" y="94">48</text><text x="245" y="94" fill="#ffcf89">49</text>
+      <text x="336" y="94">50</text><text x="427" y="94">51</text><text x="518" y="94">52</text>
+      <text x="609" y="94">53</text><text x="700" y="94">54</text><text x="791" y="94" fill="#95dfea">55</text>
+      <text x="882" y="94">56</text>
+    </g>
+    <g stroke="#36516a" stroke-width="2"><path d="M154 107v110 M336 107v110 M427 107v110 M518 107v110 M609 107v110 M700 107v110 M882 107v110"/></g>
+    <path stroke="#ffcf89" stroke-width="2" d="M245 107v128"/>
+    <path stroke="#95dfea" stroke-width="2" d="M791 107v128"/>
+    <g font-size="20" font-weight="600">
+      <text x="39" y="144" fill="#ffcf89">Eyes</text>
+      <text x="39" y="201" fill="#95dfea">Head</text>
+      <rect x="245" y="118" width="668" height="36" rx="6" fill="#ffcf89"/>
+      <text x="263" y="143" fill="#122333">Glance up and right</text>
+      <rect x="154" y="175" width="637" height="36" rx="6" fill="#2a435a"/>
+      <text x="176" y="200" fill="#dce8f0">Hold still</text>
+      <rect x="791" y="175" width="122" height="36" rx="6" fill="#95dfea"/>
+      <text x="852" y="200" text-anchor="middle" fill="#122333">Turn</text>
+    </g>
+    <path stroke="#a1bbce" fill="none" d="M245 227v8h152 M639 235h152v-8"/>
+    <text x="518" y="243" font-size="20" text-anchor="middle" fill="#faf4e7">6 frames  /  0.25 seconds</text>
+  </g>
+</svg>

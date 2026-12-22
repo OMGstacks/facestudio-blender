@@ -2,7 +2,15 @@
 
 Animate a blink, a cheek pull, a camera move or a hand catching a ball of light. FaceStudio is a set of **Blender 4.5 LTS** rigs with editable keyframes, articulated hands and optional control panels. Play the example scenes without installing add-ons or creating an account.
 
-[**Download the project ZIP**](https://github.com/OMGstacks/facestudio-blender/archive/refs/heads/main.zip) · [Setup](docs/running.md) · [01 · Cheek pull](docs/cheek-pull.md) · [02 · Face dance](docs/face-dance.md) · [03 · Three faces](docs/three-faces.md) · [04 · Screen reach](docs/screen-reach.md) · [05 · Camera grab](docs/camera-grab.md) · [06 · Catch the light](docs/catch-light.md)
+[**Download the project ZIP**](https://github.com/OMGstacks/facestudio-blender/archive/refs/heads/main.zip) · [Setup](docs/running.md) · [01 · Cheek pull](docs/cheek-pull.md) · [02 · Face dance](docs/face-dance.md) · [03 · Three faces](docs/three-faces.md) · [04 · Screen reach](docs/screen-reach.md) · [05 · Camera grab](docs/camera-grab.md) · [06 · Catch the light](docs/catch-light.md) · [07 · Don’t Turn Around](docs/dont-turn-around.md)
+
+## Lesson 07 · What gives away the knock?
+
+Open [DontTurnAround.blend](examples/DontTurnAround.blend) and step from frame **48** to **55**. The eyes move at **49**. Six frames later the head turns. Watch the nose to see how long the performer stays still.
+
+![The eyes start moving at frame 49 and the head follows at 55.](docs/dont-turn-around.svg)
+
+[Change the lamp at frame 171](docs/dont-turn-around.md#try-one-key-at-frame-171) and render the same recoil under two lighting conditions. The ten-second example includes an original score with a sudden shriek at seven seconds. Start with the volume low.
 
 ## Lesson 06 · Can an open hand hold light?
 
@@ -59,10 +67,11 @@ At 120 BPM and 24 fps, **one beat is 12 frames**. [Delay the right cheek from fr
 | [CameraGrab](examples/CameraGrab.blend) | Two independent wrist locks, a roll and a lens tap | 85, 91, 121, 181, 205 and 223 |
 | [CameraEdge](examples/CameraEdge.blend) | A second way to stage the grip | Compare both camera examples at 121 |
 | [CatchLight](examples/CatchLight.blend) | A moving light, palm contact, two squeezes and a release | 49, 97, 121, 145, 181 and 193 |
+| [DontTurnAround](examples/DontTurnAround.blend) | Eye timing, pupil size, breath and a sudden change of light | 48, 49, 54, 55, 171 and 193 |
 
-## Open the hand, camera and light panels
+## Open the lesson panels
 
-With Python 3 installed, run `python3 run.py reach`, `python3 run.py camera` or `python3 run.py light` from the extracted folder. Press **N** in the 3D View and choose **Reach**, **Camera Grab** or **Catch Light**. Each command opens a working copy of the animated example. On Windows use `py -3` in place of `python3`. The [setup guide](docs/running.md) includes rebuild and preview commands.
+With Python 3 installed, run `python3 run.py reach`, `python3 run.py camera`, `python3 run.py light` or `python3 run.py suspense` from the extracted folder. Press **N** in the 3D View and choose **Reach**, **Camera Grab**, **Catch Light** or **Suspense**. Each command opens a working copy of the animated example. On Windows use `py -3` in place of `python3`. The [setup guide](docs/running.md) includes rebuild and preview commands.
 
 ## Direct a take
 
@@ -85,13 +94,13 @@ python3 run.py trio Together --together
 
 The 53 expression channels come from the USC ICT Face Model Light. The cheek rig has 15 finger joints and nine controls per hand. Eight additional shapes gather, pull and compress the skin.
 
-The [Reach rig](FaceStudio-Reach.blend) adds a clothed torso and two arms. Guide the wrists and elbows, then set individual finger bends. The [Camera rig](FaceStudio-Camera.blend) adds six camera controls and a grip target for each wrist. The [Light rig](FaceStudio-Light.blend) lets the eyes and head track a moving light that can follow the right palm. The rigs have no collision solver. Check fingertip contact from the side and judge the silhouette in camera view.
+The [Reach rig](FaceStudio-Reach.blend) adds a clothed torso and two arms. Guide the wrists and elbows, then set individual finger bends. The [Camera rig](FaceStudio-Camera.blend) adds six camera controls and a grip target for each wrist. The [Light rig](FaceStudio-Light.blend) lets the eyes and head track a moving light that can follow the right palm. The [Suspense rig](FaceStudio-Suspense.blend) adds nine controls for pupils, breathing, posture and lighting. The rigs have no collision solver. Check fingertip contact from the side and judge the silhouette in camera view.
 
 The [cheek lesson](docs/cheek-pull.md) explains the sliders, contact order and optional motion transfer. The [dance lesson](docs/face-dance.md) adds nine pose controls and shows how to time them to music. The animation runs locally. No image, voice, API key or AI service is required. You can use your own character references for an optional video experiment.
 
 ## Source and credits
 
-The FaceStudio code and tutorials are available under the [MIT license](LICENSE). This includes the [dance](tools/beat120.py), [trio](tools/three_beat.py), [reach](tools/reach_music.py), [camera](tools/camera_grab_music.py) and [light](tools/light_music.py) music generators. The original underlying assets retain their own terms.
+The FaceStudio code and tutorials are available under the [MIT license](LICENSE). This includes the [dance](tools/beat120.py), [trio](tools/three_beat.py), [reach](tools/reach_music.py), [camera](tools/camera_grab_music.py), [light](tools/light_music.py) and [suspense](tools/dread_music.py) music generators. The original underlying assets retain their own terms.
 
 - The generic head and expression targets come from [USC ICT-FaceKit](https://github.com/USC-ICT/ICT-FaceKit/tree/da5f95a607f5e6b37755b38d3385d7f2853732e5). See the [USC MIT license](ICT-LICENSE.txt) and [contributor credits](source/ICT-CREDITS.md).
 - The upper body and hands use [MakeHuman](https://github.com/makehumancommunity/makehuman) mesh, skeleton and weighting data released under CC0. See [sources and rebuild steps](docs/source.md).

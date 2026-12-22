@@ -53,4 +53,4 @@ If the check flags a frame, start a few frames earlier and use the left and righ
 
 Start a new pose from [FaceStudio-Light.blend](../FaceStudio-Light.blend). Set **glow** to **1** to reveal the light in that neutral scene. The [rebuild guide](source.md#rebuild-the-light-scene) links the motion, lighting and original music scripts. Ben Crawshaw’s [lighting study](https://www.youtube.com/shorts/vvj4w7U_txk) inspired this exercise. FaceStudio uses the [USC ICT face and MakeHuman body](source.md#asset-notices).
 
-[Lesson 05 · Camera grab](camera-grab.md) · [Setup](running.md) · [Credits and checks](source.md)
+[Lesson 05 · Camera grab](camera-grab.md) · [Lesson 07 · Don’t Turn Around](dont-turn-around.md) · [Setup](running.md) · [Credits and checks](source.md)

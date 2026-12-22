@@ -16,6 +16,7 @@ LESSONS = {
     # command: (display title, example, neutral master, panel)
     "reach": ("Reach", "ScreenReach.blend", "FaceStudio-Reach.blend", "reach_panel.py"),
     "camera": ("Camera Grab", "CameraGrab.blend", "FaceStudio-Camera.blend", "grab_panel.py"),
+    "suspense": ("Suspense", "DontTurnAround.blend", "FaceStudio-Suspense.blend", "dread_panel.py"),
     "light": ("Catch Light", "CatchLight.blend", "FaceStudio-Light.blend", "light_panel.py"),
 }
 
@@ -120,10 +121,12 @@ def main(argv=None):
         required_files = [master, tools / "take.py", tools / "prompt.py", tools / "channels.py"]
         if params is None:
             required_files.append(tools / panel)
-            if args.command in ("camera", "light"):
+            if args.command in ("camera", "light", "suspense"):
                 required_files.append(tools / "reach_panel.py")
             if args.command == "light":
                 required_files.append(tools / "hand_check.py")
+        elif args.command == "suspense":
+            required_files.append(tools / "perform.py")
         elif args.command in LESSONS:
             required_files.extend(tools / path for path in
                                   ("perform.py", "reach_rig.py", "screen_reach.py", "reach_face.py"))
@@ -140,6 +143,16 @@ def main(argv=None):
         elif args.command == "trio":
             required_files.extend([ROOT / "FaceStudio-Dance.blend", tools / "trio.py",
                                    tools / "trio_moves.py", tools / "three_beat.py", tools / "dance_lights.py"])
+        if args.command == "suspense":
+            # The panel and performance scan share the original arm and face rig code.
+            required_files.extend(tools / path for path in
+                                  ("dread_rig.py", "dread_face.py", "dread_check.py", "hand_check.py",
+                                   "light_rig.py", "reach_rig.py", "hand_data.py", "stage.py",
+                                   "camera_grab.py", "grab_face.py", "screen_reach.py", "reach_face.py"))
+            required_files.extend(ROOT / "source" / "MakeHuman" / path for path in
+                                  ("base.obj", "default.mhskel", "default_weights.mhw"))
+            if params is not None:
+                required_files.append(tools / "dread_music.py")
         for required in required_files:
             if not required.is_file():
                 raise ValueError(f"Missing {required.name}. Extract the complete project before running.")

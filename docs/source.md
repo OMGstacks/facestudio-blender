@@ -3,7 +3,7 @@
 The ready-to-play files do not need the original OBJ collection. To rebuild the neutral master, work in a **separate copy** because the builders replace the master files in that copy.
 
 1. Install Blender 4.5 LTS and Git. Run the following commands from the project root. Replace `blender` with the Blender executable path if needed.
-2. The first builder checks the expression list and constructs the face, controls, eyes, camera and lighting. The second adapts the hand geometry and adds wrist and cheek drivers. The third reads that hands master and writes `FaceStudio-Dance.blend` with the extra facial and shoulder controls. The next two add the upper body and camera controls in sequence. [The light master](#rebuild-the-light-scene) builds on the camera master.
+2. The first builder checks the expression list and constructs the face, controls, eyes, camera and lighting. The second adapts the hand geometry and adds wrist and cheek drivers. The third reads that hands master and writes `FaceStudio-Dance.blend` with the extra facial and shoulder controls. The next two add the upper body and camera controls in sequence. [The light master](#rebuild-the-light-scene) builds on the camera master. [The suspense scene](#rebuild-the-suspense-scene) starts from the light master.
 3. The supplied examples preserve their original direction. Running the first cheek shot again uses a slightly refined wrist path as the hands turn inward.
 
 ```sh
@@ -72,6 +72,22 @@ To change the rig itself, start in a separate project copy with [FaceStudio-Came
 blender -b --factory-startup --python-exit-code 1 -P tools/light_rig.py
 ```
 
+## Rebuild the suspense scene
+
+For [Don’t Turn Around](dont-turn-around.md), use the bundled [Suspense master](../FaceStudio-Suspense.blend). Run the following command from the project folder. Append `--preview` for a movie with audio.
+
+```sh
+python3 run.py suspense MySuspense
+```
+
+The [builder](../tools/perform.py) combines [face, gaze and lamp keys](../tools/dread_face.py) with the [rig](../tools/dread_rig.py). The [performance scan](../tools/dread_check.py) runs before saving `output/MySuspense.blend` and `output/MySuspense.json`. The [original score](../tools/dread_music.py) includes two synthesized knocks and ends with two seconds of silence. The [example](../examples/DontTurnAround.blend) packs the stereo score and a copy of the [shot data](../shots/dont-turn-around.json).
+
+To rebuild the master, use a separate project copy. Keep [FaceStudio-Light.blend](../FaceStudio-Light.blend) in place and move `FaceStudio-Suspense.blend` aside. The rig builder refuses to overwrite it. Run the command below before building a new named take.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/dread_rig.py
+```
+
 ## Run the checks
 
 ```sh
@@ -83,6 +99,7 @@ blender -b --factory-startup --python-exit-code 1 -P tools/test_trio.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_reach.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_camera_grab.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_light.py
+blender -b --factory-startup --python-exit-code 1 -P tools/test_dread.py
 blender -b examples/SecondLook.blend --python-exit-code 1 -P tools/verify.py
 ```
 
@@ -96,10 +113,12 @@ The [light test](../tools/test_light.py) checks the master and the bundled perfo
 
 For a saved edit of your own, use the [single-file check](catch-light.md#check-the-hand). Watch the finished movie separately to catch a thumb or wrist that looks wrong in the final view.
 
+The [suspense test](../tools/test_dread.py) checks both files, the score, the 240-frame performance and its [sidebar](../tools/dread_panel.py). It tries the lamp edit at **171**, then reopens the sample and delays the eyes to **55**. Look for an expected rejection at **49** followed by `PASS 07`. The test saves neither edit.
+
 ## Asset notices
 
 [USC ICT-FaceKit](https://github.com/USC-ICT/ICT-FaceKit) provides the generic face, internal mouth, eyes and 53 expressions. Copyright © 2020 USC Institute for Creative Technologies. The [MIT notice](../ICT-LICENSE.txt) is also embedded in the Blender files.
 
-The three data files in [source/MakeHuman](../source/MakeHuman) retain the original notices. The CC0 [base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj), [skeleton](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default.mhskel) and [weights](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw) credit Data Collection AB, Joel Palmius and Jonas Hauquier. See the [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). The cheek master adapts the hand geometry. The reach, camera and light masters adapt the torso, both arms, palms and fingers. FaceStudio supplies the poses, camera and animation.
+The three data files in [source/MakeHuman](../source/MakeHuman) retain the original notices. The CC0 [base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj), [skeleton](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default.mhskel) and [weights](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw) credit Data Collection AB, Joel Palmius and Jonas Hauquier. See the [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). The cheek master adapts the hand geometry. The reach, camera, light and suspense masters adapt the torso, both arms, palms and fingers. FaceStudio supplies the poses, camera and animation.
 
 Keep portraits, generated footage, credentials and working copies outside contributions. Report problems with the Blender version, the shot name and the first affected frame.

@@ -1,4 +1,4 @@
-"""Bake a new Lesson 04, 05 or 06 performance, keeping the bundled sample intact."""
+"""Bake a new Lesson 04, 05, 06 or 07 performance, keeping the bundled sample intact."""
 import argparse
 import json
 from pathlib import Path
@@ -31,7 +31,7 @@ def pack_score(scene, title, filename, write_score):
 
 def main(argv):
     parser = argparse.ArgumentParser()
-    parser.add_argument("lesson", choices=("reach", "camera", "light"))
+    parser.add_argument("lesson", choices=("reach", "camera", "light", "suspense"))
     parser.add_argument("name")
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args(argv)
@@ -56,11 +56,16 @@ def main(argv):
         from camera_grab_music import write_score
         master = "FaceStudio-Camera.blend"
         title, filename = "Camera Grab", "CameraGrab-120.wav"
-    else:
+    elif args.lesson == "light":
         from catch_light import animate
         from light_music import write_score
         master = "FaceStudio-Light.blend"
         title, filename = "Catch the Light", "CatchLight-120.wav"
+    else:
+        from dread_rig import animate
+        from dread_music import write_score
+        master = "FaceStudio-Suspense.blend"
+        title, filename = "Don’t Turn Around", "DontTurnAround-120.wav"
 
     bpy.ops.wm.open_mainfile(filepath=str(ROOT / master), use_scripts=False)
     scene = bpy.context.scene
@@ -69,6 +74,9 @@ def main(argv):
         from hand_check import check
         # Reject an invalid pose before writing any new take, JSON or preview.
         print("Hand check", check(scene), flush=True)
+    elif args.lesson == "suspense":
+        from dread_check import check
+        print("Performance check", check(scene), flush=True)
     directions = json.dumps(shot, ensure_ascii=False, indent=2) + "\n"
     bpy.data.texts["Direction.json"].from_string(directions)
     pack_score(scene, title, filename, write_score)

@@ -1,4 +1,4 @@
-"""Shared checks on the portable Lesson 04, 05 and 06 scenes."""
+"""Shared checks on the portable Lesson 04 through 07 scenes."""
 import io
 import json
 from pathlib import Path
@@ -34,6 +34,9 @@ def verify_file(scene, shot=None):
     if shot == "catch-light.json":
         from hand_check import check
         print("Hand check", check(scene), flush=True)
+    elif shot == "dont-turn-around.json":
+        from dread_check import check
+        print("Performance check", check(scene), flush=True)
 
 
 def verify_panel(panel, right_only=False):
