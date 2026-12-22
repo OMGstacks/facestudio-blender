@@ -64,4 +64,4 @@ The [test](../tools/test_dread.py) delays the first glance until **55** in memor
 
 Ben Crawshaw’s [horror portrait](https://www.youtube.com/shorts/lM6_BnxN1qc) inspired the expression study. The staging, direction and music are original. See the [asset credits](source.md#asset-notices) for the USC ICT face and MakeHuman body.
 
-[Lesson 06 · Catch the Light](catch-light.md) · [Rebuild the scene](source.md#rebuild-the-suspense-scene) · [Setup](running.md)
+[Lesson 06 · Catch the Light](catch-light.md) · [Lesson 08 · Glow Cave](glow-cave.md) · [Rebuild the scene](source.md#rebuild-the-suspense-scene) · [Setup](running.md)

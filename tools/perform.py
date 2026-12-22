@@ -1,4 +1,4 @@
-"""Bake a new Lesson 04, 05, 06 or 07 performance, keeping the bundled sample intact."""
+"""Bake a new Lesson 04 through 08 performance, keeping the bundled sample intact."""
 import argparse
 import json
 from pathlib import Path
@@ -31,7 +31,7 @@ def pack_score(scene, title, filename, write_score):
 
 def main(argv):
     parser = argparse.ArgumentParser()
-    parser.add_argument("lesson", choices=("reach", "camera", "light", "suspense"))
+    parser.add_argument("lesson", choices=("reach", "camera", "light", "suspense", "cave"))
     parser.add_argument("name")
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args(argv)
@@ -61,11 +61,16 @@ def main(argv):
         from light_music import write_score
         master = "FaceStudio-Light.blend"
         title, filename = "Catch the Light", "CatchLight-120.wav"
-    else:
+    elif args.lesson == "suspense":
         from dread_rig import animate
         from dread_music import write_score
         master = "FaceStudio-Suspense.blend"
         title, filename = "Don’t Turn Around", "DontTurnAround-120.wav"
+    else:
+        from cave import animate
+        from cave_music import write_score
+        master = "FaceStudio-Cave.blend"
+        title, filename = "Glow Cave", "GlowCave-120.wav"
 
     bpy.ops.wm.open_mainfile(filepath=str(ROOT / master), use_scripts=False)
     scene = bpy.context.scene
@@ -77,6 +82,9 @@ def main(argv):
     elif args.lesson == "suspense":
         from dread_check import check
         print("Performance check", check(scene), flush=True)
+    elif args.lesson == "cave":
+        from cave_check import check
+        print("Contact check", check(scene), flush=True)
     directions = json.dumps(shot, ensure_ascii=False, indent=2) + "\n"
     bpy.data.texts["Direction.json"].from_string(directions)
     pack_score(scene, title, filename, write_score)

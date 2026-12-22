@@ -1,4 +1,4 @@
-"""Shared checks on the portable Lesson 04 through 07 scenes."""
+"""Shared checks on the portable Lesson 04 through 08 scenes."""
 import io
 import json
 from pathlib import Path
@@ -37,6 +37,11 @@ def verify_file(scene, shot=None):
     elif shot == "dont-turn-around.json":
         from dread_check import check
         print("Performance check", check(scene), flush=True)
+    elif shot == "glow-cave.json":
+        from cave_check import check
+        result = check(scene)
+        assert result["supported_frames"] == 97 and result["feet_checked"] == 582
+        print("Contact check", result, flush=True)
 
 
 def verify_panel(panel, right_only=False):

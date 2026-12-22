@@ -3,7 +3,7 @@
 The ready-to-play files do not need the original OBJ collection. To rebuild the neutral master, work in a **separate copy** because the builders replace the master files in that copy.
 
 1. Install Blender 4.5 LTS and Git. Run the following commands from the project root. Replace `blender` with the Blender executable path if needed.
-2. The first builder checks the expression list and constructs the face, controls, eyes, camera and lighting. The second adapts the hand geometry and adds wrist and cheek drivers. The third reads that hands master and writes `FaceStudio-Dance.blend` with the extra facial and shoulder controls. The next two add the upper body and camera controls in sequence. [The light master](#rebuild-the-light-scene) builds on the camera master. [The suspense scene](#rebuild-the-suspense-scene) starts from the light master.
+2. The first builder checks the expression list and constructs the face, controls, eyes, camera and lighting. The second adapts the hand geometry and adds wrist and cheek drivers. The third reads that hands master and writes `FaceStudio-Dance.blend` with the extra facial and shoulder controls. The next two add the upper body and camera controls in sequence. [The light master](#rebuild-the-light-scene) builds on the camera master. Both [Suspense](#rebuild-the-suspense-scene) and [Glow Cave](#rebuild-the-cave-scene) start from the light master.
 3. The supplied examples preserve their original direction. Running the first cheek shot again uses a slightly refined wrist path as the hands turn inward.
 
 ```sh
@@ -88,6 +88,24 @@ To rebuild the master, use a separate project copy. Keep [FaceStudio-Light.blend
 blender -b --factory-startup --python-exit-code 1 -P tools/dread_rig.py
 ```
 
+## Rebuild the cave scene
+
+To make another [Glow Cave](glow-cave.md) take from the [Cave master](../FaceStudio-Cave.blend), run the following command in the project folder. Append `--preview` to render a movie with music.
+
+```sh
+python3 run.py cave MyCave
+```
+
+The [builder](../tools/perform.py) uses the [performance keys](../tools/cave.py), [arm poses](../tools/cave_arm.py) and [wing and flight controls](../tools/cave_wings.py). It checks both hands and the six foot contacts before writing `output/MyCave.blend` and `output/MyCave.json`. The [shot record](../shots/glow-cave.json) includes the face, arm targets, flight and control keys. Each flight row contains the frame, three position coordinates and the bank angle in degrees.
+
+The [original score](../tools/cave_music.py) synthesizes the wing sounds, musical parts and cave reflections. The example packs all 480,000 stereo sample frames. The [crystal set](../tools/cave_set.py) uses a fixed random seed and stores each face’s lighting delay in the alpha channel of the **Veins** color attribute.
+
+To rebuild the clean master, work in a separate project copy. Keep [FaceStudio-Light.blend](../FaceStudio-Light.blend) in place and move `FaceStudio-Cave.blend` aside. The builder refuses to overwrite it. Run the command below, then create a new named take.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/cave.py
+```
+
 ## Run the checks
 
 ```sh
@@ -100,6 +118,7 @@ blender -b --factory-startup --python-exit-code 1 -P tools/test_reach.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_camera_grab.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_light.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_dread.py
+blender -b --factory-startup --python-exit-code 1 -P tools/test_cave.py
 blender -b examples/SecondLook.blend --python-exit-code 1 -P tools/verify.py
 ```
 
@@ -115,10 +134,12 @@ For a saved edit of your own, use the [single-file check](catch-light.md#check-t
 
 The [suspense test](../tools/test_dread.py) checks both files, the score, the 240-frame performance and its [sidebar](../tools/dread_panel.py). It tries the lamp edit at **171**, then reopens the sample and delays the eyes to **55**. Look for an expected rejection at **49** followed by `PASS 07`. The test saves neither edit.
 
+The [cave test](../tools/test_cave.py) checks the master, the animated example, the [sidebar](../tools/cave_panel.py), the score, both hands and 582 foot measurements. It raises a single foot, restores it and switches off the perch at **145**. Look for two expected rejections and `PASS 08`. The changes stay in memory. For your own saved file, run the [contact check](glow-cave.md#check-contact).
+
 ## Asset notices
 
 [USC ICT-FaceKit](https://github.com/USC-ICT/ICT-FaceKit) provides the generic face, internal mouth, eyes and 53 expressions. Copyright © 2020 USC Institute for Creative Technologies. The [MIT notice](../ICT-LICENSE.txt) is also embedded in the Blender files.
 
-The three data files in [source/MakeHuman](../source/MakeHuman) retain the original notices. The CC0 [base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj), [skeleton](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default.mhskel) and [weights](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw) credit Data Collection AB, Joel Palmius and Jonas Hauquier. See the [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). The cheek master adapts the hand geometry. The reach, camera, light and suspense masters adapt the torso, both arms, palms and fingers. FaceStudio supplies the poses, camera and animation.
+The three data files in [source/MakeHuman](../source/MakeHuman) retain the original notices. The CC0 [base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj), [skeleton](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default.mhskel) and [weights](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw) credit Data Collection AB, Joel Palmius and Jonas Hauquier. See the [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). The cheek master adapts the hand geometry. The reach, camera, light, suspense and cave masters adapt the torso, both arms, palms and fingers. FaceStudio supplies the poses, camera and animation.
 
 Keep portraits, generated footage, credentials and working copies outside contributions. Report problems with the Blender version, the shot name and the first affected frame.

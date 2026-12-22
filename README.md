@@ -2,7 +2,15 @@
 
 Animate a blink, a cheek pull, a camera move or a hand catching a ball of light. FaceStudio is a set of **Blender 4.5 LTS** rigs with editable keyframes, articulated hands and optional control panels. Play the example scenes without installing add-ons or creating an account.
 
-[**Download the project ZIP**](https://github.com/OMGstacks/facestudio-blender/archive/refs/heads/main.zip) · [Setup](docs/running.md) · [01 · Cheek pull](docs/cheek-pull.md) · [02 · Face dance](docs/face-dance.md) · [03 · Three faces](docs/three-faces.md) · [04 · Screen reach](docs/screen-reach.md) · [05 · Camera grab](docs/camera-grab.md) · [06 · Catch the light](docs/catch-light.md) · [07 · Don’t Turn Around](docs/dont-turn-around.md)
+[**Download the project ZIP**](https://github.com/OMGstacks/facestudio-blender/archive/refs/heads/main.zip) · [Setup](docs/running.md) · [01 · Cheek pull](docs/cheek-pull.md) · [02 · Face dance](docs/face-dance.md) · [03 · Three faces](docs/three-faces.md) · [04 · Screen reach](docs/screen-reach.md) · [05 · Camera grab](docs/camera-grab.md) · [06 · Catch the light](docs/catch-light.md) · [07 · Don’t Turn Around](docs/dont-turn-around.md) · [08 · Glow Cave](docs/glow-cave.md)
+
+## Lesson 08 · How much does a butterfly weigh?
+
+Open [GlowCave.blend](examples/GlowCave.blend) and step from **97** to **101**. The butterfly has landed. The finger is still sinking. By **108** it has sprung back just above its starting height.
+
+![Four fingertip poses show the landing at 97, the dip at 101, the rebound at 108 and the settling pose at 114.](docs/glow-cave.svg)
+
+[Release the perch at frame 145](docs/glow-cave.md#release-the-perch-at-frame-145) and watch the butterfly slip away from the hand. The [contact check](tools/cave_check.py) measures all six feet against the posed skin through the entire lift.
 
 ## Lesson 07 · What gives away the knock?
 
@@ -68,10 +76,11 @@ At 120 BPM and 24 fps, **one beat is 12 frames**. [Delay the right cheek from fr
 | [CameraEdge](examples/CameraEdge.blend) | A second way to stage the grip | Compare both camera examples at 121 |
 | [CatchLight](examples/CatchLight.blend) | A moving light, palm contact, two squeezes and a release | 49, 97, 121, 145, 181 and 193 |
 | [DontTurnAround](examples/DontTurnAround.blend) | Eye timing, pupil size, breath and a sudden change of light | 48, 49, 54, 55, 171 and 193 |
+| [GlowCave](examples/GlowCave.blend) | Wing hinges, fingertip contact and a traveling wave of light | 97, 101, 108, 145, 193 and 229 |
 
 ## Open the lesson panels
 
-With Python 3 installed, run `python3 run.py reach`, `python3 run.py camera`, `python3 run.py light` or `python3 run.py suspense` from the extracted folder. Press **N** in the 3D View and choose **Reach**, **Camera Grab**, **Catch Light** or **Suspense**. Each command opens a working copy of the animated example. On Windows use `py -3` in place of `python3`. The [setup guide](docs/running.md) includes rebuild and preview commands.
+With Python 3 installed, run `python3 run.py reach`, `python3 run.py camera`, `python3 run.py light`, `python3 run.py suspense` or `python3 run.py cave` from the extracted folder. Press **N** in the 3D View and choose **Reach**, **Camera Grab**, **Catch Light**, **Suspense** or **Glow Cave**. Each command opens a working copy of the animated example. On Windows use `py -3` in place of `python3`. The [setup guide](docs/running.md) includes rebuild and preview commands.
 
 ## Direct a take
 
@@ -94,13 +103,13 @@ python3 run.py trio Together --together
 
 The 53 expression channels come from the USC ICT Face Model Light. The cheek rig has 15 finger joints and nine controls per hand. Eight additional shapes gather, pull and compress the skin.
 
-The [Reach rig](FaceStudio-Reach.blend) adds a clothed torso and two arms. Guide the wrists and elbows, then set individual finger bends. The [Camera rig](FaceStudio-Camera.blend) adds six camera controls and a grip target for each wrist. The [Light rig](FaceStudio-Light.blend) lets the eyes and head track a moving light that can follow the right palm. The [Suspense rig](FaceStudio-Suspense.blend) adds nine controls for pupils, breathing, posture and lighting. The rigs have no collision solver. Check fingertip contact from the side and judge the silhouette in camera view.
+The [Reach rig](FaceStudio-Reach.blend) adds a clothed torso and two arms. Guide the wrists and elbows, then set individual finger bends. The [Camera rig](FaceStudio-Camera.blend) adds six camera controls and a grip target for each wrist. The [Light rig](FaceStudio-Light.blend) lets the eyes and head track a moving light that can follow the right palm. The [Suspense rig](FaceStudio-Suspense.blend) adds nine controls for pupils, breathing, posture and lighting. The [Cave rig](FaceStudio-Cave.blend) gives a butterfly a place to land on the right index finger. The rigs have no collision solver. Check fingertip contact from the side and judge the silhouette in camera view.
 
 The [cheek lesson](docs/cheek-pull.md) explains the sliders, contact order and optional motion transfer. The [dance lesson](docs/face-dance.md) adds nine pose controls and shows how to time them to music. The animation runs locally. No image, voice, API key or AI service is required. You can use your own character references for an optional video experiment.
 
 ## Source and credits
 
-The FaceStudio code and tutorials are available under the [MIT license](LICENSE). This includes the [dance](tools/beat120.py), [trio](tools/three_beat.py), [reach](tools/reach_music.py), [camera](tools/camera_grab_music.py), [light](tools/light_music.py) and [suspense](tools/dread_music.py) music generators. The original underlying assets retain their own terms.
+The FaceStudio code and tutorials are available under the [MIT license](LICENSE). This includes the [dance](tools/beat120.py), [trio](tools/three_beat.py), [reach](tools/reach_music.py), [camera](tools/camera_grab_music.py), [light](tools/light_music.py), [suspense](tools/dread_music.py) and [cave](tools/cave_music.py) music generators. The original underlying assets retain their own terms.
 
 - The generic head and expression targets come from [USC ICT-FaceKit](https://github.com/USC-ICT/ICT-FaceKit/tree/da5f95a607f5e6b37755b38d3385d7f2853732e5). See the [USC MIT license](ICT-LICENSE.txt) and [contributor credits](source/ICT-CREDITS.md).
 - The upper body and hands use [MakeHuman](https://github.com/makehumancommunity/makehuman) mesh, skeleton and weighting data released under CC0. See [sources and rebuild steps](docs/source.md).
